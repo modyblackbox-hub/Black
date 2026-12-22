@@ -1,0 +1,2836 @@
+<!DOCTYPE html>
+<html lang="en" data-site-theme="spacex">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="aurora">
+<title>Arizona All-In-One Live Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@400;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: dark;
+
+    /* Base Aurora-anchored Hub Tokens */
+    --background: #0c1214;
+    --surface-container-low: #111a1e;
+    --surface-container: #152024;
+    --surface-container-high: #1c2a30;
+    --on-surface: #edf3f5;
+    --on-surface-variant: #94a8b0;
+    --outline: #38515c;
+    --outline-variant: #213138;
+    --primary: #63c7d6;
+    --on-primary: #081214;
+    --primary-container: #163840;
+    --on-primary-container: #c7f0f7;
+    --secondary: #5d7882;
+    --tertiary: #87d69b;
+    --error: #f27474;
+    --on-error: #1a0606;
+    --positive: #87d69b;
+    --warning: #f5b942;
+    --focus: #63c7d6;
+
+    /* Data series */
+    --data-1: #63c7d6;
+    --data-2: #87d69b;
+    --data-3: #e8b954;
+    --data-4: #f08c70;
+    --data-context: #415861;
+
+    /* Hub Typography */
+    --font-headline: 'Space Grotesk', 'Instrument Sans', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --font-label: 'JetBrains Mono', monospace;
+
+    /* Type scale (Dashboard) */
+    --display-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.25rem);
+    --headline-size: clamp(1.25rem, 1.05rem + 0.5vw, 1.5rem);
+    --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+    --body-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
+    --label-size: 0.75rem;
+
+    /* Spacing scale (4pt base) */
+    --space-xs: 0.25rem;
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 2.5rem;
+    --space-2xl: 4rem;
+    --space-3xl: 6rem;
+
+    /* Shape */
+    --rounded: 0.5rem;
+    --rounded-lg: 0.75rem;
+    --rounded-full: 9999px;
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --dur-micro: 120ms;
+    --dur-short: 220ms;
+    --dur-long: 420ms;
+
+    /* Effects & theme-adaptable tokens */
+    --hairline: 1px solid var(--outline-variant);
+    --hairline-strong: 1px solid var(--outline);
+    --panel-bg: linear-gradient(180deg, rgba(22, 34, 38, 0.94) 0%, rgba(17, 26, 30, 0.96) 100%);
+    --panel-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+    --accent-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+    --positive-tint: color-mix(in srgb, var(--positive) 14%, transparent);
+    --warning-tint: color-mix(in srgb, var(--warning) 16%, transparent);
+    --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+    --heading-tracking: -0.025em;
+    --label-tracking: 0.06em;
+
+    /* Snowbowl Alpine Scene Tokens */
+    --sky-top: #0c192c;
+    --sky-mid: #172e47;
+    --sky-horizon: #284b6b;
+    --peak-far: #1a314a;
+    --peak-mid: #122336;
+    --peak-snow: #dcebf7;
+    --pine-dark: #09131d;
+    --snow-glow: rgba(125, 211, 252, 0.16);
+    --scrim-gradient: linear-gradient(180deg, rgba(8, 16, 26, 0.56) 0%, rgba(8, 16, 26, 0.82) 100%);
+    --featured-launch-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.08) 0%, var(--surface-container) 60%);
+    --banner-bg: #3b2404;
+    --banner-border: #f59e0b;
+    --banner-text: #fef3c7;
+  }
+
+  /* SITE #1 THEME: SpaceX Dark Aerospace Telemetry */
+  :root[data-site-theme="spacex"] {
+    --background: #070b11;
+    --surface-container-low: #0c121b;
+    --surface-container: #101824;
+    --surface-container-high: #172233;
+    --on-surface: #eef4fb;
+    --on-surface-variant: #95a5ba;
+    --outline: #364963;
+    --outline-variant: #1d2b3e;
+    --primary: #38bdf8;
+    --on-primary: #04101a;
+    --primary-container: #0f2c42;
+    --on-primary-container: #cdeeff;
+    --secondary: #7c93ad;
+    --tertiary: #f59e0b;
+    --positive: #34d399;
+    --warning: #fbbf24;
+    --error: #f87171;
+    --focus: #38bdf8;
+    --font-headline: 'Space Grotesk', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --font-label: 'JetBrains Mono', monospace;
+    --rounded: 0.25rem;
+    --rounded-lg: 0.5rem;
+    --panel-bg: linear-gradient(180deg, rgba(16, 24, 36, 0.96) 0%, rgba(11, 17, 26, 0.98) 100%);
+    --panel-shadow: 0 1px 0 rgba(148, 197, 255, 0.06) inset;
+  }
+
+  /* SITE #2 THEME: Arizona Snowbowl Alpine Powder (High-Contrast Frosted Glass) */
+  :root[data-site-theme="snowbowl"] {
+    --background: #0b1623;
+    --surface-container-low: rgba(12, 23, 36, 0.88);
+    --surface-container: rgba(15, 29, 46, 0.86);
+    --surface-container-high: rgba(23, 44, 68, 0.92);
+    --on-surface: #f4f9fd;
+    --on-surface-variant: #b3c9dc;
+    --outline: #476c8c;
+    --outline-variant: #254059;
+    --primary: #7dd3fc;
+    --on-primary: #061826;
+    --primary-container: #123a57;
+    --on-primary-container: #e0f2fe;
+    --secondary: #93c5fd;
+    --tertiary: #fbbf24;
+    --positive: #4ade80;
+    --warning: #fbbf24;
+    --error: #fb7185;
+    --focus: #7dd3fc;
+    --font-headline: 'Instrument Sans', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --font-label: 'JetBrains Mono', monospace;
+    --rounded: 0.5rem;
+    --rounded-lg: 0.875rem;
+    --panel-bg: linear-gradient(180deg, rgba(16, 31, 48, 0.88) 0%, rgba(10, 20, 32, 0.92) 100%);
+    --panel-shadow: 0 1px 0 rgba(224, 242, 254, 0.08) inset;
+  }
+
+  /* SITE #3 THEME: Concerts Nightlife (Neon Noir) */
+  :root[data-site-theme="concerts"] {
+    --background: #0a0912;
+    --surface-container-low: #12101e;
+    --surface-container: #161326;
+    --surface-container-high: #211c38;
+    --on-surface: #f1eaf9;
+    --on-surface-variant: #aea3c4;
+    --outline: #584a75;
+    --outline-variant: #31284a;
+    --primary: #ff3b82;
+    --on-primary: #1a000d;
+    --primary-container: #4d0d2c;
+    --on-primary-container: #ffd9e7;
+    --secondary: #00f5d4;
+    --tertiary: #ffe04a;
+    --positive: #00f5d4;
+    --warning: #ffe04a;
+    --error: #ff5566;
+    --focus: #00f5d4;
+    --font-headline: 'Sora', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --font-label: 'JetBrains Mono', monospace;
+    --rounded: 0.25rem;
+    --rounded-lg: 0.375rem;
+    --panel-bg: linear-gradient(180deg, rgba(24, 20, 41, 0.96) 0%, rgba(16, 13, 28, 0.98) 100%);
+    --panel-shadow: inset 0 0 16px rgba(255, 59, 130, 0.06);
+  }
+
+  /* SITE #4 THEME: Sam Parikh (@smartertrader) Trader Tape */
+  :root[data-site-theme="smartertrader"] {
+    --background: #090d10;
+    --surface-container-low: #0e1419;
+    --surface-container: #121a21;
+    --surface-container-high: #1a2630;
+    --on-surface: #edf2f7;
+    --on-surface-variant: #95a7b8;
+    --outline: #384c5e;
+    --outline-variant: #21303d;
+    --primary: #22c55e;
+    --on-primary: #04140a;
+    --primary-container: #0f3820;
+    --on-primary-container: #bbf7d0;
+    --secondary: #38bdf8;
+    --tertiary: #eab308;
+    --positive: #22c55e;
+    --warning: #eab308;
+    --error: #ef4444;
+    --focus: #22c55e;
+    --font-headline: 'Instrument Sans', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    --font-label: 'JetBrains Mono', monospace;
+    --rounded: 0.375rem;
+    --rounded-lg: 0.5rem;
+    --panel-bg: linear-gradient(180deg, rgba(19, 27, 34, 0.97) 0%, rgba(13, 19, 24, 0.99) 100%);
+    --panel-shadow: 0 1px 0 rgba(34, 197, 94, 0.06) inset;
+  }
+
+  /* Base reset */
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    overflow-x: clip;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background);
+    color: var(--on-surface);
+    font-family: var(--font-body);
+    font-size: var(--body-size);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color var(--dur-long) var(--ease-out), color var(--dur-short) var(--ease-out);
+  }
+  header { position: static !important; }
+  button, input, select, textarea { font-family: inherit; }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* Snowbowl Atmospheric Backdrop Layer */
+  .alpine-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--dur-long) var(--ease-out);
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-horizon) 100%);
+    overflow: hidden;
+  }
+  :root[data-site-theme="snowbowl"] .alpine-backdrop {
+    opacity: 1;
+  }
+  .alpine-backdrop-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.34;
+    filter: saturate(0.85) contrast(1.08);
+  }
+  .alpine-backdrop-scrim {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 75% 15%, var(--snow-glow), transparent 52%),
+                var(--scrim-gradient);
+  }
+  .alpine-peaks-svg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 54%;
+    min-height: 260px;
+  }
+
+  .app-shell {
+    position: relative;
+    z-index: 1;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: var(--space-md) var(--space-lg) var(--space-2xl);
+    display: grid;
+    gap: var(--space-lg);
+  }
+  .app-shell * { min-width: 0; }
+
+  /* Persistent Top Command Header */
+  .hub-topbar {
+    background: var(--panel-bg);
+    border: var(--hairline);
+    box-shadow: var(--panel-shadow);
+    border-radius: var(--rounded-lg);
+    padding: var(--space-md) var(--space-lg);
+    display: grid;
+    gap: var(--space-md);
+  }
+
+  .topbar-primary-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: var(--space-md);
+    align-items: center;
+  }
+
+  .hub-brand {
+    display: grid;
+    gap: var(--space-xs);
+  }
+  .hub-kicker {
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    letter-spacing: var(--label-tracking);
+    text-transform: uppercase;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+  .hub-title {
+    margin: 0;
+    font-family: var(--font-headline);
+    font-size: var(--display-size);
+    font-weight: 700;
+    letter-spacing: var(--heading-tracking);
+    line-height: 1.08;
+    color: var(--on-surface);
+  }
+  .hub-subtitle {
+    margin: 0;
+    font-size: var(--label-size);
+    font-family: var(--font-label);
+    color: var(--on-surface-variant);
+  }
+
+  /* Live Arizona MST Clock Module */
+  .az-clock-panel {
+    background: var(--background);
+    border: var(--hairline);
+    border-radius: var(--rounded);
+    padding: var(--space-sm) var(--space-md);
+    display: grid;
+    gap: 2px;
+    text-align: center;
+  }
+  .az-clock-label {
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    letter-spacing: var(--label-tracking);
+    text-transform: uppercase;
+    color: var(--on-surface-variant);
+  }
+  .az-clock-time {
+    font-family: var(--font-label);
+    font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.65rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--primary);
+    letter-spacing: -0.02em;
+  }
+  .az-clock-date {
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    color: var(--on-surface);
+  }
+
+  /* KDVT Live Weather Widget */
+  .kdvt-panel {
+    background: var(--background);
+    border: var(--hairline);
+    border-radius: var(--rounded);
+    padding: var(--space-sm) var(--space-md);
+    display: grid;
+    gap: var(--space-xs);
+  }
+  .kdvt-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+  }
+  .kdvt-station {
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    text-transform: uppercase;
+    letter-spacing: var(--label-tracking);
+    color: var(--tertiary);
+    font-weight: 600;
+  }
+  .kdvt-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-md);
+    align-items: baseline;
+  }
+  .kdvt-temp {
+    font-family: var(--font-headline);
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--on-surface);
+  }
+  .kdvt-stat {
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    color: var(--on-surface-variant);
+    font-variant-numeric: tabular-nums;
+  }
+  .kdvt-stat strong {
+    color: var(--on-surface);
+    font-weight: 600;
+  }
+
+  /* Hydration / Sync Bar */
+  .sync-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+    padding-top: var(--space-sm);
+    border-top: var(--hairline);
+  }
+  .sync-status-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    color: var(--on-surface-variant);
+  }
+  .sync-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  /* Modular Sites Tab Strip */
+  .sites-nav-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+    background: var(--surface-container-low);
+    border: var(--hairline);
+    border-radius: var(--rounded-lg);
+    padding: var(--space-sm);
+  }
+  .sites-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    flex: 1 1 auto;
+  }
+  .site-tab-btn {
+    min-height: 44px;
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--rounded);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--on-surface-variant);
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+  }
+  .site-tab-btn:hover {
+    background: var(--surface-container-high);
+    color: var(--on-surface);
+  }
+  .site-tab-btn[aria-selected="true"] {
+    background: var(--primary);
+    color: var(--on-primary);
+    box-shadow: 0 0 0 1px var(--primary);
+  }
+  .site-tab-code {
+    opacity: 0.78;
+    font-size: 0.6875rem;
+  }
+
+  /* Reusable Buttons & Badges */
+  .btn {
+    min-height: 44px;
+    padding: var(--space-xs) var(--space-md);
+    border-radius: var(--rounded);
+    border: var(--hairline-strong);
+    background: var(--surface-container);
+    color: var(--on-surface);
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+    transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+  }
+  .btn:hover {
+    background: var(--surface-container-high);
+  }
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--on-primary);
+    border-color: var(--primary);
+  }
+  .btn-primary:hover {
+    filter: brightness(1.08);
+    background: var(--primary);
+  }
+  .btn-compact {
+    min-height: 36px;
+    padding: 4px var(--space-sm);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px var(--space-sm);
+    border-radius: var(--rounded);
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: 1px solid var(--outline-variant);
+    background: var(--surface-container-high);
+    color: var(--on-surface);
+  }
+  .badge-primary {
+    background: var(--accent-tint);
+    color: var(--primary);
+    border-color: color-mix(in srgb, var(--primary) 40%, transparent);
+  }
+  .badge-positive {
+    background: var(--positive-tint);
+    color: var(--positive);
+    border-color: color-mix(in srgb, var(--positive) 40%, transparent);
+  }
+  .badge-warning {
+    background: var(--warning-tint);
+    color: var(--warning);
+    border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+  }
+  .badge-error {
+    background: var(--error-tint);
+    color: var(--error);
+    border-color: color-mix(in srgb, var(--error) 45%, transparent);
+  }
+
+  /* Panels & Grids */
+  .panel {
+    background: var(--panel-bg);
+    border: var(--hairline);
+    box-shadow: var(--panel-shadow);
+    border-radius: var(--rounded-lg);
+    padding: var(--space-lg);
+    display: grid;
+    gap: var(--space-md);
+  }
+  .panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-md);
+  }
+  .section-title {
+    margin: 0;
+    font-family: var(--font-headline);
+    font-size: var(--headline-size);
+    font-weight: 700;
+    letter-spacing: var(--heading-tracking);
+    line-height: 1.15;
+    color: var(--on-surface);
+  }
+  .section-subtitle {
+    margin: var(--space-xs) 0 0;
+    font-size: var(--body-size);
+    color: var(--on-surface-variant);
+    max-width: 68ch;
+  }
+  .data-label {
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    text-transform: uppercase;
+    letter-spacing: var(--label-tracking);
+    color: var(--on-surface-variant);
+  }
+
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+    gap: var(--space-md);
+  }
+  .kpi-tile {
+    background: var(--background);
+    border: var(--hairline);
+    border-radius: var(--rounded);
+    padding: var(--space-md);
+    display: grid;
+    gap: var(--space-xs);
+  }
+  .kpi-val {
+    font-family: var(--font-headline);
+    font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.875rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--on-surface);
+    line-height: 1.1;
+  }
+  .kpi-note {
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    color: var(--on-surface-variant);
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: var(--space-md);
+  }
+  .two-col-asymmetric {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: var(--space-lg);
+    align-items: start;
+  }
+
+  /* Controls & Inputs */
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    align-items: end;
+  }
+  .field-group {
+    display: grid;
+    gap: var(--space-xs);
+    flex: 1 1 180px;
+  }
+  .field-label {
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    text-transform: uppercase;
+    letter-spacing: var(--label-tracking);
+    color: var(--on-surface-variant);
+  }
+  .field-input, .field-select {
+    min-height: 44px;
+    padding: var(--space-xs) var(--space-md);
+    background: var(--background);
+    color: var(--on-surface);
+    border: var(--hairline-strong);
+    border-radius: var(--rounded);
+    font-size: var(--body-size);
+    width: 100%;
+  }
+  .field-select {
+    padding-right: var(--space-xl);
+  }
+
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+  .filter-pill {
+    min-height: 36px;
+    padding: 4px var(--space-md);
+    border-radius: var(--rounded);
+    border: var(--hairline);
+    background: var(--background);
+    color: var(--on-surface-variant);
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    cursor: pointer;
+    transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+  }
+  .filter-pill:hover {
+    background: var(--surface-container-high);
+    color: var(--on-surface);
+  }
+  .filter-pill.is-active {
+    background: var(--accent-tint);
+    color: var(--primary);
+    border-color: var(--primary);
+  }
+
+  /* SpaceX Launch Cards & Telemetry Table */
+  .launch-card {
+    background: var(--surface-container);
+    border: var(--hairline);
+    border-radius: var(--rounded-lg);
+    padding: var(--space-md);
+    display: grid;
+    gap: var(--space-sm);
+    transition: box-shadow var(--dur-micro) var(--ease-out);
+  }
+  .launch-card.is-featured {
+    border-color: color-mix(in srgb, var(--primary) 55%, transparent);
+    background: var(--featured-launch-bg);
+  }
+  .timer-readout {
+    font-family: var(--font-label);
+    font-size: 1rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--primary);
+    background: var(--background);
+    border: var(--hairline);
+    border-radius: var(--rounded);
+    padding: var(--space-xs) var(--space-sm);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+    background: var(--background);
+    border-radius: var(--rounded);
+    border: var(--hairline);
+  }
+  .meta-item {
+    display: grid;
+    gap: 2px;
+  }
+  .meta-item-val {
+    font-family: var(--font-label);
+    font-size: 0.8125rem;
+    color: var(--on-surface);
+    font-weight: 600;
+  }
+
+  /* Data Table */
+  .table-wrap {
+    overflow-x: auto;
+    border: var(--hairline);
+    border-radius: var(--rounded);
+    background: var(--background);
+  }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+  .data-table th {
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    text-transform: uppercase;
+    letter-spacing: var(--label-tracking);
+    color: var(--on-surface-variant);
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: var(--hairline-strong);
+    background: var(--surface-container-low);
+    white-space: nowrap;
+  }
+  .data-table td {
+    padding: var(--space-sm) var(--space-md);
+    border-bottom: var(--hairline);
+    vertical-align: top;
+    font-size: var(--body-size);
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: var(--surface-container-low); }
+
+  /* Snowbowl Hazard Banner */
+  .road-advisory-banner {
+    background: var(--banner-bg);
+    border: 2px solid var(--banner-border);
+    color: var(--banner-text);
+    border-radius: var(--rounded-lg);
+    padding: var(--space-md) var(--space-lg);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-md);
+  }
+  .road-advisory-title {
+    margin: 0;
+    font-family: var(--font-headline);
+    font-size: var(--subhead-size);
+    font-weight: 700;
+    color: var(--warning);
+  }
+
+  .trail-chip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--background);
+    border: var(--hairline);
+    border-radius: var(--rounded);
+    font-size: 0.875rem;
+  }
+
+  /* Concert Cards */
+  .concert-card {
+    background: var(--surface-container);
+    border: 1px solid color-mix(in srgb, var(--primary) 32%, transparent);
+    border-radius: var(--rounded-lg);
+    padding: var(--space-md);
+    display: grid;
+    gap: var(--space-sm);
+    box-shadow: var(--panel-shadow);
+  }
+  .concert-card.is-walter {
+    border-color: color-mix(in srgb, var(--secondary) 38%, transparent);
+  }
+  .route-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+    background: var(--background);
+    border: var(--hairline);
+    border-radius: var(--rounded);
+    padding: var(--space-xs) var(--space-sm);
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    color: var(--secondary);
+    word-break: break-all;
+  }
+
+  /* Trader Feed Cards */
+  .post-card {
+    background: var(--surface-container);
+    border: var(--hairline);
+    border-radius: var(--rounded-lg);
+    padding: var(--space-md);
+    display: grid;
+    gap: var(--space-sm);
+  }
+  .post-card.is-pinned {
+    border-color: color-mix(in srgb, var(--tertiary) 55%, transparent);
+  }
+  .post-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+  .post-body {
+    margin: 0;
+    color: var(--on-surface);
+    max-width: 70ch;
+    line-height: 1.55;
+  }
+  .post-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    color: var(--on-surface-variant);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Collapsible Drawers (Sites Manager, GitHub / data.json Config) */
+  .drawer-panel {
+    background: var(--surface-container-low);
+    border: var(--hairline-strong);
+    border-radius: var(--rounded-lg);
+    padding: var(--space-lg);
+    display: grid;
+    gap: var(--space-md);
+  }
+  .drawer-panel[hidden] { display: none; }
+
+  .code-well {
+    background: var(--background);
+    border: var(--hairline);
+    border-radius: var(--rounded);
+    padding: var(--space-md);
+    font-family: var(--font-label);
+    font-size: 0.75rem;
+    color: var(--on-surface);
+    overflow-x: auto;
+    white-space: pre;
+    margin: 0;
+  }
+
+  .inline-feedback {
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    color: var(--positive);
+  }
+  .inline-feedback.is-error { color: var(--error); }
+
+  .hub-footer {
+    border-top: var(--hairline);
+    padding-top: var(--space-md);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    font-family: var(--font-label);
+    font-size: var(--label-size);
+    color: var(--on-surface-variant);
+  }
+
+  @media (max-width: 900px) {
+    .topbar-primary-row {
+      grid-template-columns: 1fr;
+    }
+    .two-col-asymmetric {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 640px) {
+    .app-shell {
+      padding: var(--space-sm) var(--space-sm) var(--space-xl);
+      gap: var(--space-md);
+    }
+    .panel, .hub-topbar {
+      padding: var(--space-md);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Atmospheric San Francisco Peaks Backdrop for Site #2 (Snowbowl) -->
+  <div class="alpine-backdrop" aria-hidden="true">
+    <img id="snowbowl-bg-img" class="alpine-backdrop-img" src="DC2C7461-01AD-4BCC-B894-DCC9A5A47B6B.tiff" alt="" onerror="this.style.display='none'">
+    <svg class="alpine-peaks-svg" viewBox="0 0 1440 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="0,420 0,270 190,170 370,245 580,95 790,220 980,120 1210,235 1440,150 1440,420" fill="var(--peak-far)"/>
+      <polygon points="580,95 660,150 615,175 580,145 520,185 480,165" fill="var(--peak-snow)" opacity="0.55"/>
+      <polygon points="980,120 1055,168 1008,185 972,155 918,186" fill="var(--peak-snow)" opacity="0.48"/>
+      <polygon points="0,420 0,320 260,230 480,315 720,195 960,295 1230,210 1440,285 1440,420" fill="var(--peak-mid)"/>
+      <polygon points="0,420 0,375 180,340 360,382 610,330 850,378 1120,336 1350,380 1440,358 1440,420" fill="var(--pine-dark)"/>
+    </svg>
+    <div class="alpine-backdrop-scrim"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- PERSISTENT TOP HEADER: Arizona Time + KDVT Weather + GitHub data.json Hydration -->
+    <header class="hub-topbar">
+      <div class="topbar-primary-row">
+        <div class="hub-brand">
+          <div class="hub-kicker">
+            <span class="badge badge-primary">AZ HUB · MST</span>
+            <span id="active-theme-indicator">THEME: SPACEX TELEMETRY</span>
+          </div>
+          <h1 class="hub-title">Arizona All-In-One Live Hub</h1>
+          <p class="hub-subtitle">US/American units only (°F, in, ft, mph) · Modular Sites Architecture · GitHub data.json Ready</p>
+        </div>
+
+        <div class="az-clock-panel" aria-live="polite">
+          <span class="az-clock-label">Arizona Time (America/Phoenix · MST)</span>
+          <div class="az-clock-time" id="az-clock-time">--:--:-- --</div>
+          <div class="az-clock-date" id="az-clock-date">Loading Arizona Time…</div>
+        </div>
+
+        <div class="kdvt-panel">
+          <div class="kdvt-top">
+            <span class="kdvt-station" id="kdvt-station-label">KDVT · Deer Valley Airport, Phoenix AZ</span>
+            <span class="badge badge-positive" id="kdvt-source-badge">US UNITS · °F / MPH</span>
+          </div>
+          <div class="kdvt-metrics" id="kdvt-metrics">
+            <span class="kdvt-temp" id="kdvt-temp">64°F</span>
+            <span class="kdvt-stat" id="kdvt-cond">Clear</span>
+            <span class="kdvt-stat">Wind <strong id="kdvt-wind">Calm 4 mph</strong></span>
+            <span class="kdvt-stat">Dew Pt <strong id="kdvt-dew">31°F</strong></span>
+            <span class="kdvt-stat">Vis <strong id="kdvt-vis">10 mi</strong></span>
+            <span class="kdvt-stat">Press <strong id="kdvt-press">30.12 inHg</strong></span>
+          </div>
+          <div class="kdvt-stat" id="kdvt-forecast-line">Elev 1,478 ft MSL · High 68°F / Low 45°F · Updated Dec 22, 2026 MST</div>
+        </div>
+      </div>
+
+      <div class="sync-bar">
+        <div class="sync-status-group">
+          <span class="badge" id="hydration-badge">BASELINE + DATA.JSON READY</span>
+          <span id="hydration-detail">Auto-checks ./data.json on visit · Last checked: initializing…</span>
+          <span class="inline-feedback" id="sync-feedback" aria-live="polite"></span>
+        </div>
+        <div class="sync-actions">
+          <button type="button" class="btn btn-compact btn-primary" onclick="refreshAllFromSources()">
+            Refresh Live &amp; data.json
+          </button>
+          <button type="button" class="btn btn-compact" onclick="toggleDrawer('drawer-sites')">
+            Manage Sites
+          </button>
+          <button type="button" class="btn btn-compact" onclick="toggleDrawer('drawer-github')">
+            GitHub &amp; Endpoints
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- DRAWER: Modular Sites Manager -->
+    <section id="drawer-sites" class="drawer-panel" hidden>
+      <div class="panel-header">
+        <div>
+          <h2 class="section-title">Modular Sites Registry</h2>
+          <p class="section-subtitle">Enable, disable, or add custom JSON-backed Site tabs. Changes persist across visits via notebookAppApi.</p>
+        </div>
+        <button type="button" class="btn btn-compact" onclick="toggleDrawer('drawer-sites')">Close</button>
+      </div>
+      <div id="sites-manager-list" class="card-grid"></div>
+      <div class="panel" style="padding: var(--space-md);">
+        <div class="data-label">Add Custom Modular Site Tab</div>
+        <div class="controls-row">
+          <div class="field-group">
+            <label class="field-label" for="new-site-title">Site Tab Title</label>
+            <input class="field-input" id="new-site-title" type="text" placeholder="e.g. Phoenix Suns Schedule">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="new-site-code">Short Code</label>
+            <input class="field-input" id="new-site-code" type="text" placeholder="e.g. PHX">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="new-site-theme">Theme Preset</label>
+            <select class="field-select" id="new-site-theme">
+              <option value="spacex">Aerospace Telemetry (Dark Cyan)</option>
+              <option value="snowbowl">Alpine Winter (Frosted Slate)</option>
+              <option value="concerts">Neon Noir (Magenta / Cyan)</option>
+              <option value="smartertrader">Trader Terminal (Green / Slate)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="new-site-key">data.json Key (Optional)</label>
+            <input class="field-input" id="new-site-key" type="text" placeholder="e.g. customFeeds.suns">
+          </div>
+          <button type="button" class="btn btn-primary" onclick="addCustomSite()">Add Site Tab</button>
+        </div>
+        <div id="site-add-msg" class="inline-feedback"></div>
+      </div>
+    </section>
+
+    <!-- DRAWER: GitHub Actions & Live Endpoint Config -->
+    <section id="drawer-github" class="drawer-panel" hidden>
+      <div class="panel-header">
+        <div>
+          <h2 class="section-title">GitHub Pages, data.json Hydration &amp; Live Browser Endpoints</h2>
+          <p class="section-subtitle">When deployed on GitHub Pages, this file automatically fetches <code>./data.json</code> on load and can query any CORS-enabled live JSON endpoint you configure below (or inside <code>data.json</code>).</p>
+        </div>
+        <button type="button" class="btn btn-compact" onclick="toggleDrawer('drawer-github')">Close</button>
+      </div>
+      <div class="controls-row">
+        <div class="field-group">
+          <label class="field-label" for="cfg-kdvt-endpoint">Custom KDVT Live Weather JSON Endpoint (CORS)</label>
+          <input class="field-input" id="cfg-kdvt-endpoint" type="text" placeholder="Optional endpoint URL from your proxy / GitHub Actions">
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="cfg-x-endpoint">Custom @smartertrader Feed JSON Endpoint (CORS)</label>
+          <input class="field-input" id="cfg-x-endpoint" type="text" placeholder="Optional live X feed JSON endpoint">
+        </div>
+        <button type="button" class="btn btn-primary" onclick="saveEndpointConfig()">Save &amp; Test Fetch</button>
+        <button type="button" class="btn" onclick="downloadSampleDataJson()">Download data.json Template</button>
+      </div>
+      <div class="data-label">Expected data.json Schema for GitHub Actions Hydration</div>
+      <pre class="code-well" id="schema-preview"></pre>
+    </section>
+
+    <!-- MODULAR SITES TAB NAVIGATION -->
+    <nav class="sites-nav-wrap" aria-label="Sites navigation">
+      <div class="sites-tabs" id="sites-tab-bar" role="tablist"></div>
+      <div class="data-label" id="sites-count-label">4 ACTIVE SITES</div>
+    </nav>
+
+    <!-- ACTIVE SITE CONTENT CONTAINER -->
+    <main id="site-stage" aria-live="polite"></main>
+
+    <footer class="hub-footer">
+      <span>Sources: SpaceX Launches · Arizona Snowbowl (@AZSnowbowl / @AZSBUpdates) · Sunbar Tempe · Walter Where?House · Sam Parikh (@smartertrader) · KDVT Deer Valley</span>
+      <span>All telemetry standardized to US/American units (°F, in, ft, mph, mi, inHg) · Arizona Time (America/Phoenix MST)</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       1. BASELINE DATASET (Grounded from Sources — Strictly US Units & AZ Time)
+       Automatically hydrated & overridden if ./data.json exists on GitHub Pages
+       ========================================================================= */
+    const BASELINE_DATA = {
+      generatedAtAZ: `2026-12-22 09:43:00 MST`,
+      endpoints: {
+        kdvtWeatherUrl: ``,
+        smarterTraderFeedUrl: ``
+      },
+      kdvtWeather: {
+        station: `KDVT · Deer Valley Airport, Phoenix AZ`,
+        elevationFt: 1478,
+        tempF: 64,
+        feelsLikeF: 64,
+        dewPointF: 31,
+        humidityPct: 29,
+        windMph: 4,
+        windDir: `ENE`,
+        gustMph: 0,
+        pressureInHg: 30.12,
+        visibilityMi: 10,
+        ceilingFt: `Unlimited`,
+        condition: `Clear Skies`,
+        highF: 68,
+        lowF: 45,
+        observedAtAZ: `Dec 22, 2026 · 9:53 AM MST`,
+        sourceLabel: `Baseline KDVT Telemetry`
+      },
+      spacex: {
+        stats: {
+          ongoingMissions: 1,
+          completedMissions: 730,
+          totalLandings: 690,
+          totalReflights: 652,
+          catalogTotal: 751
+        },
+        onOrbit: [
+          {
+            id: `crew-13`,
+            mission: `Crew-13 Mission`,
+            vehicle: `Falcon 9 · Crew Dragon`,
+            launchSite: `LC-39A, Kennedy Space Center, FL`,
+            orbit: `LEO · ISS Expedition (250 mi altitude)`,
+            launchIso: `2026-10-14T15:20:00-07:00`,
+            returnWindow: `April 2027`,
+            status: `On-Orbit`,
+            description: `Long-duration commercial crew rotation mission aboard Crew Dragon docked to the International Space Station.`
+          }
+        ],
+        upcoming: [
+          {
+            id: `starship-flight-16`,
+            mission: `Starship Flight 16`,
+            vehicle: `Starship / Super Heavy`,
+            missionType: `Starship Flight Tests`,
+            launchSite: `Pad 2, Starbase, Texas`,
+            landingSite: `Mechazilla (Catch Tower)`,
+            orbit: `Orbital / Transatmospheric Flight Test`,
+            launchIso: `2026-12-22T14:30:00-07:00`,
+            dateDisplayAZ: `Dec 22, 2026 · 2:30 PM MST (T-Window)`,
+            status: `Featured Next Launch`,
+            description: `Sixteenth integrated flight test of Starship and Super Heavy from Starbase Pad 2, targeting booster tower catch on Mechazilla and ship reentry test.`
+          },
+          {
+            id: `starlink-dec23`,
+            mission: `Starlink Mission`,
+            vehicle: `Falcon 9`,
+            missionType: `Starlink`,
+            launchSite: `SLC-4E, Vandenberg SFB, California`,
+            landingSite: `Droneship`,
+            orbit: `Low Earth Orbit (LEO · ~340 mi)`,
+            launchIso: `2026-12-23T19:15:00-07:00`,
+            dateDisplayAZ: `Dec 23, 2026 · AZ MST`,
+            status: `Scheduled`,
+            description: `Falcon 9 deployment of next-generation Starlink broadband satellites into low Earth orbit from California's coastal corridor.`
+          },
+          {
+            id: `ussf-494`,
+            mission: `USSF-494 Mission`,
+            vehicle: `Falcon 9`,
+            missionType: `National Security`,
+            launchSite: `SLC-4E, Vandenberg SFB, California`,
+            landingSite: `Droneship`,
+            orbit: `Polar / High-Inclination NSSL Orbit`,
+            launchIso: `2026-12-27T08:00:00-07:00`,
+            dateDisplayAZ: `Dec 27, 2026 · AZ MST`,
+            status: `Scheduled`,
+            description: `U.S. Space Force National Security Space Launch mission lifting off from Space Launch Complex 4 East with autonomous droneship recovery.`
+          },
+          {
+            id: `starlink-dec30`,
+            mission: `Starlink Mission`,
+            vehicle: `Falcon 9`,
+            missionType: `Starlink`,
+            launchSite: `SLC-4E, Vandenberg SFB, California`,
+            landingSite: `Droneship`,
+            orbit: `Low Earth Orbit (LEO · ~340 mi)`,
+            launchIso: `2026-12-30T18:45:00-07:00`,
+            dateDisplayAZ: `Dec 30, 2026 · AZ MST`,
+            status: `Scheduled`,
+            description: `Year-end Starlink constellation replenishment launch from SLC-4E followed by Pacific Ocean droneship landing.`
+          }
+        ],
+        completed: [
+          {
+            id: `lf-04`,
+            mission: `LF-04 Mission`,
+            vehicle: `Falcon 9`,
+            missionType: `Commercial / International`,
+            launchSite: `SLC-40, Florida`,
+            landingSite: `Droneship`,
+            orbit: `Commercial Orbit`,
+            launchIso: `2026-12-19T12:00:00-07:00`,
+            dateDisplayAZ: `Dec 19, 2026`,
+            status: `Mission Complete`,
+            description: `Falcon 9 orbital delivery from Cape Canaveral Space Launch Complex 40 with successful Atlantic droneship booster landing.`
+          },
+          {
+            id: `ussf-491`,
+            mission: `USSF-491 Mission`,
+            vehicle: `Falcon 9`,
+            missionType: `National Security`,
+            launchSite: `SLC-4E, California`,
+            landingSite: `Droneship`,
+            orbit: `Polar / National Security`,
+            launchIso: `2026-12-16T11:30:00-07:00`,
+            dateDisplayAZ: `Dec 16, 2026`,
+            status: `Mission Complete`,
+            description: `U.S. Space Force payload launched south from Vandenberg SLC-4E with booster recovery on autonomous spaceport droneship.`
+          },
+          {
+            id: `ussf-321`,
+            mission: `USSF-321 Mission`,
+            vehicle: `Falcon 9`,
+            missionType: `National Security`,
+            launchSite: `SLC-4E, California`,
+            landingSite: `Droneship`,
+            orbit: `Polar / National Security`,
+            launchIso: `2026-12-13T10:15:00-07:00`,
+            dateDisplayAZ: `Dec 13, 2026`,
+            status: `Mission Complete`,
+            description: `National Security Space Launch flight from SLC-4E California delivering defense payload on nominal trajectory.`
+          },
+          {
+            id: `nrol-53`,
+            mission: `NROL-53 Mission`,
+            vehicle: `Falcon 9`,
+            missionType: `National Security`,
+            launchSite: `SLC-4E, California`,
+            landingSite: `Landing Zone`,
+            orbit: `High-Inclination Reconnaissance`,
+            launchIso: `2026-12-11T09:40:00-07:00`,
+            dateDisplayAZ: `Dec 11, 2026`,
+            status: `Mission Complete`,
+            description: `National Reconnaissance Office mission launched from Vandenberg SFB with return-to-launch-site (RTLS) landing at Landing Zone.`
+          },
+          {
+            id: `oneweb-21`,
+            mission: `OneWeb Launch 21 Mission`,
+            vehicle: `Falcon 9`,
+            missionType: `Commercial / International`,
+            launchSite: `SLC-4E, California`,
+            landingSite: `Landing Zone`,
+            orbit: `Polar LEO (~745 mi)`,
+            launchIso: `2026-12-07T07:50:00-07:00`,
+            dateDisplayAZ: `Dec 7, 2026`,
+            status: `Mission Complete`,
+            description: `Commercial broadband constellation deployment for OneWeb from SLC-4E with first-stage landing back at Vandenberg Landing Zone.`
+          },
+          {
+            id: `nrol-132`,
+            mission: `NROL-132 Mission`,
+            vehicle: `Falcon 9`,
+            missionType: `National Security`,
+            launchSite: `SLC-4E, California`,
+            landingSite: `Droneship`,
+            orbit: `Polar / National Security`,
+            launchIso: `2026-12-05T13:10:00-07:00`,
+            dateDisplayAZ: `Dec 5, 2026`,
+            status: `Mission Complete`,
+            description: `National Reconnaissance Office flight out of California coastal pad SLC-4E with downrange droneship landing.`
+          },
+          {
+            id: `mda-chorus`,
+            mission: `MDA Space – MDA CHORUS Mission`,
+            vehicle: `Falcon 9`,
+            missionType: `Science`,
+            launchSite: `SLC-40, Florida`,
+            landingSite: `Landing Zone`,
+            orbit: `LEO Earth Observation`,
+            launchIso: `2026-12-04T09:20:00-07:00`,
+            dateDisplayAZ: `Dec 4, 2026`,
+            status: `Mission Complete`,
+            description: `MDA Space CHORUS synthetic aperture radar (SAR) Earth-observation constellation launch from Florida with RTLS Landing Zone recovery.`
+          },
+          {
+            id: `ussf-380`,
+            mission: `USSF-380 Mission`,
+            vehicle: `Falcon 9`,
+            missionType: `National Security`,
+            launchSite: `SLC-4E, California`,
+            landingSite: `Droneship`,
+            orbit: `Polar / National Security`,
+            launchIso: `2026-11-29T16:00:00-07:00`,
+            dateDisplayAZ: `Nov 29, 2026`,
+            status: `Mission Complete`,
+            description: `U.S. Space Force defense launch from Vandenberg SLC-4E with droneship booster recovery.`
+          },
+          {
+            id: `ng-25`,
+            mission: `NG-25 Mission`,
+            vehicle: `Falcon 9`,
+            missionType: `Space Station Resupply`,
+            launchSite: `SLC-40, Florida`,
+            landingSite: `Landing Zone`,
+            orbit: `LEO · ISS Resupply (250 mi)`,
+            launchIso: `2026-11-29T11:15:00-07:00`,
+            dateDisplayAZ: `Nov 29, 2026`,
+            status: `Mission Complete`,
+            description: `Northrop Grumman Cygnus cargo resupply spacecraft launched to the International Space Station from SLC-40.`
+          },
+          {
+            id: `ussf-266`,
+            mission: `USSF-266 Mission`,
+            vehicle: `Falcon 9`,
+            missionType: `National Security`,
+            launchSite: `SLC-4E, California`,
+            landingSite: `Droneship`,
+            orbit: `Polar / National Security`,
+            launchIso: `2026-11-24T14:30:00-07:00`,
+            dateDisplayAZ: `Nov 24, 2026`,
+            status: `Mission Complete`,
+            description: `U.S. Space Force national security launch from SLC-4E with Pacific droneship recovery.`
+          }
+        ],
+        sites: [
+          {
+            name: `Starbase, Texas`,
+            pads: `Pad 2, Starbase`,
+            summary: `Development, manufacturing, testing, and launch of Starship and Super Heavy for Earth orbit, the Moon, Mars, and beyond.`
+          },
+          {
+            name: `Kennedy Space Center & Cape Canaveral, Florida`,
+            pads: `LC-39A · SLC-40 · SLC-37`,
+            summary: `Historic Launch Complex 39A (Apollo / Space Shuttle heritage) and SLC-40 supporting human spaceflight, ISS resupply, NSSL, and Starlink.`
+          },
+          {
+            name: `Vandenberg Space Force Base, California`,
+            pads: `SLC-4E`,
+            summary: `Coastal California pad providing direct southward ocean trajectory for polar and high-inclination satellite constellations.`
+          }
+        ]
+      },
+      snowbowl: {
+        updatedLabel: `Snowfall: Dec 22, 2026 7:27 AM MST · Conditions: Dec 22, 2026 9:43 AM MST`,
+        advisory: {
+          title: `CHAINS OR 4WD REQUIRED ON SNOWBOWL ROAD`,
+          detail: `Powder Alert! 13 inches of new snow in the last 24 hours. Chains or 4WD are required for travel on Snowbowl Road (9300 N Snowbowl Rd, Flagstaff, AZ 86002). A FREE Mountain Line shuttle is available from Fort Valley Lodge.`
+        },
+        hours: `9:00 AM – 4:00 PM MST (Daily, weather permitting)`,
+        snowfall: {
+          h24In: 13,
+          h48In: 13,
+          h72In: 13,
+          seasonTotalIn: 51,
+          baseDepthIn: 18
+        },
+        operations: {
+          liftsOpen: 9,
+          liftsTotal: 9,
+          liftsPct: 100,
+          trailsOpen: 33,
+          trailsTotal: 61,
+          trailsPct: 54
+        },
+        weather: {
+          currentTempF: 8,
+          highF: 9,
+          lowF: -1,
+          reportHighNoteF: 21,
+          windMph: 17,
+          windDir: `NNW`,
+          condition: `Windy · Mostly Sunny Skies Forecast`,
+          forecast: [
+            { day: `Today (Tue)`, cond: `Windy`, highF: 9, lowF: 6, snowDayIn: 0, snowNightIn: 0 },
+            { day: `Wednesday`, cond: `Windy`, highF: 8, lowF: -1, snowDayIn: 0, snowNightIn: 0 },
+            { day: `Thursday`, cond: `Windy`, highF: 29, lowF: 20, snowDayIn: 0, snowNightIn: 0 },
+            { day: `Friday`, cond: `Windy`, highF: 29, lowF: 24, snowDayIn: 0, snowNightIn: 0 },
+            { day: `Saturday`, cond: `Windy`, highF: 31, lowF: 22, snowDayIn: 0, snowNightIn: 0 }
+          ]
+        },
+        windHoldHistory: [
+          `Dec 14: Arizona Gondola, Grand Canyon Express & Sunset placed on morning wind hold; GCX & Sunset reopened later while Gondola held.`,
+          `Dec 13: High winds placed Arizona Gondola, GCX, Sunset & Hart Prairie on hold; Gondola closed for remainder of day while Hart Prairie & GCX reopened.`,
+          `Nov 28: Morning upper-mountain wind hold suspended Scenic Gondola Rides before afternoon reopening.`
+        ],
+        lifts: [
+          { name: `Arizona Gondola`, hours: `9:00 AM – 4:00 PM MST`, status: `Open`, cameraFt: 9500 },
+          { name: `Grand Canyon Express`, hours: `9:00 AM – 4:00 PM MST`, status: `Open`, cameraFt: 9300 },
+          { name: `Little Spruce`, hours: `9:00 AM – 4:00 PM MST`, status: `Open`, cameraFt: 9300 },
+          { name: `Big Spruce`, hours: `9:00 AM – 4:00 PM MST`, status: `Open`, cameraFt: 9300 },
+          { name: `Sunset`, hours: `9:00 AM – 4:00 PM MST`, status: `Open`, cameraFt: null },
+          { name: `Hart Prairie`, hours: `9:00 AM – 4:00 PM MST`, status: `Open`, cameraFt: 9300 },
+          { name: `Humphrey's Peak`, hours: `9:00 AM – 4:00 PM MST`, status: `Open`, cameraFt: null },
+          { name: `Aspen`, hours: `9:00 AM – 4:00 PM MST`, status: `Open`, cameraFt: 9300 },
+          { name: `Sunshine`, hours: `9:00 AM – 4:00 PM MST`, status: `Open`, cameraFt: null }
+        ],
+        terrainParks: [
+          { name: `Hart Prairie Start Park`, size: `XS`, hours: `9:00 AM – 4:00 PM MST`, status: `Closed` },
+          { name: `Round Up Rail Garden`, size: `S/M`, hours: `9:00 AM – 4:00 PM MST`, status: `Open` },
+          { name: `Red Tail Terrain Park`, size: `M/L`, hours: `9:00 AM – 4:00 PM MST`, status: `Closed` },
+          { name: `Sunset Terrain Park`, size: `L`, hours: `9:00 AM – 4:00 PM MST`, status: `Closed` }
+        ],
+        trails: [
+          { name: `Spur Catwalk`, lift: `Arizona Gondola`, status: `Open`, groomed: true },
+          { name: `Lower Bowl`, lift: `Arizona Gondola`, status: `Open`, groomed: true },
+          { name: `Upper Ridge`, lift: `Arizona Gondola`, status: `Open`, groomed: true },
+          { name: `Frontier`, lift: `Arizona Gondola`, status: `Open`, groomed: true },
+          { name: `White Lightning`, lift: `Arizona Gondola`, status: `Open`, groomed: false },
+          { name: `Sundance`, lift: `Arizona Gondola`, status: `Open`, groomed: false },
+          { name: `Upper Volcano`, lift: `Arizona Gondola`, status: `Open`, groomed: false },
+          { name: `Upper Casino`, lift: `Arizona Gondola`, status: `Open`, groomed: false },
+          { name: `Bristlecone`, lift: `Arizona Gondola`, status: `Closed`, groomed: false },
+          { name: `Flat Iron`, lift: `Arizona Gondola`, status: `Closed`, groomed: false },
+          { name: `Upper White Lightning`, lift: `Arizona Gondola`, status: `Closed`, groomed: false },
+          { name: `Larry's Line`, lift: `Arizona Gondola`, status: `Closed`, groomed: false },
+          { name: `Mo's Bowl`, lift: `Arizona Gondola`, status: `Closed`, groomed: false },
+          { name: `Big Bowl`, lift: `Arizona Gondola`, status: `Closed`, groomed: false },
+          { name: `Shiprocks`, lift: `Arizona Gondola`, status: `Closed`, groomed: false },
+          { name: `Upper Sundance`, lift: `Arizona Gondola`, status: `Closed`, groomed: false },
+          { name: `Rustler`, lift: `Arizona Gondola`, status: `Closed`, groomed: false },
+          { name: `Midway Catwalk`, lift: `Grand Canyon Express`, status: `Open`, groomed: true },
+          { name: `Logjam`, lift: `Grand Canyon Express`, status: `Open`, groomed: true },
+          { name: `Wild Turkey`, lift: `Grand Canyon Express`, status: `Open`, groomed: true },
+          { name: `Round Up`, lift: `Grand Canyon Express`, status: `Open`, groomed: true },
+          { name: `Lower Northstar`, lift: `Grand Canyon Express`, status: `Open`, groomed: true },
+          { name: `Lower Ridge`, lift: `Grand Canyon Express`, status: `Open`, groomed: true },
+          { name: `Meadows`, lift: `Grand Canyon Express`, status: `Open`, groomed: true },
+          { name: `Rattlesnake`, lift: `Grand Canyon Express`, status: `Open`, groomed: true },
+          { name: `Agassiz`, lift: `Grand Canyon Express`, status: `Open`, groomed: true },
+          { name: `Boo Boo Catwalk`, lift: `Grand Canyon Express`, status: `Open`, groomed: true },
+          { name: `Ridgeway`, lift: `Grand Canyon Express`, status: `Open`, groomed: true },
+          { name: `Casino`, lift: `Grand Canyon Express`, status: `Open`, groomed: false },
+          { name: `Volcano`, lift: `Grand Canyon Express`, status: `Closed`, groomed: false },
+          { name: `Stump Patch`, lift: `Grand Canyon Express`, status: `Closed`, groomed: false },
+          { name: `Blackjack`, lift: `Grand Canyon Express`, status: `Closed`, groomed: false },
+          { name: `Lava`, lift: `Grand Canyon Express`, status: `Closed`, groomed: false },
+          { name: `Tiger`, lift: `Grand Canyon Express`, status: `Closed`, groomed: false },
+          { name: `Yogi Catwalk`, lift: `Grand Canyon Express`, status: `Closed`, groomed: false },
+          { name: `Phoenix`, lift: `Grand Canyon Express`, status: `Closed`, groomed: false },
+          { name: `Little Spruce`, lift: `Little Spruce`, status: `Open`, groomed: true },
+          { name: `Big Spruce`, lift: `Big Spruce`, status: `Open`, groomed: true },
+          { name: `Northstar`, lift: `Sunset`, status: `Open`, groomed: true },
+          { name: `Southern Belle`, lift: `Sunset`, status: `Open`, groomed: false },
+          { name: `Sunset Boulevard`, lift: `Sunset`, status: `Closed`, groomed: false },
+          { name: `Jeep Trail`, lift: `Sunset`, status: `Closed`, groomed: false },
+          { name: `Hart Prairie`, lift: `Hart Prairie`, status: `Open`, groomed: true },
+          { name: `Lodge Run`, lift: `Hart Prairie`, status: `Open`, groomed: true },
+          { name: `Santa Fe`, lift: `Hart Prairie`, status: `Closed`, groomed: false },
+          { name: `Lower Santa Fe`, lift: `Hart Prairie`, status: `Closed`, groomed: false },
+          { name: `Daydreamer`, lift: `Humphrey's Peak`, status: `Open`, groomed: true },
+          { name: `Dutchman`, lift: `Humphrey's Peak`, status: `Open`, groomed: true },
+          { name: `Rt 66`, lift: `Humphrey's Peak`, status: `Open`, groomed: true },
+          { name: `Red Tail`, lift: `Humphrey's Peak`, status: `Closed`, groomed: false },
+          { name: `Tenderfoot`, lift: `Humphrey's Peak`, status: `Closed`, groomed: false },
+          { name: `Tinhorn`, lift: `Humphrey's Peak`, status: `Closed`, groomed: false },
+          { name: `Bambi`, lift: `Humphrey's Peak`, status: `Closed`, groomed: false },
+          { name: `B-24`, lift: `Humphrey's Peak`, status: `Closed`, groomed: false },
+          { name: `Pluto`, lift: `Humphrey's Peak`, status: `Closed`, groomed: false },
+          { name: `Bear Alley`, lift: `Humphrey's Peak`, status: `Closed`, groomed: false },
+          { name: `Aspen Meadows`, lift: `Aspen`, status: `Open`, groomed: true },
+          { name: `Jackrabbit`, lift: `Aspen`, status: `Open`, groomed: true },
+          { name: `Chipmunk Chase`, lift: `Aspen`, status: `Open`, groomed: true },
+          { name: `Lupine Lane`, lift: `Aspen`, status: `Open`, groomed: true },
+          { name: `Giddy Up`, lift: `Aspen`, status: `Closed`, groomed: false }
+        ],
+        updates: [
+          {
+            account: `@AZSBUpdates`,
+            timestampAZ: `Dec 22, 2026 · 3h ago`,
+            text: `POWDER ALERT! We received 13" of new snow in the last 24 hrs & today's forecast calls for mostly sunny skies and a high near 21°F. Chains or 4WD are required for travel on Snowbowl Road today. A FREE shuttle is available from Fort Valley Lodge.`
+          },
+          {
+            account: `@AZSBUpdates`,
+            timestampAZ: `Dec 21, 2026`,
+            text: `Make Monday a mountain day! Increasing clouds, windy conditions & a high near 28°F. 9 lifts & 35 trails open 9 AM – 4 PM MST, weather permitting.`
+          },
+          {
+            account: `@AZSBUpdates`,
+            timestampAZ: `Dec 19, 2026`,
+            text: `Lower ridge-side terrain is now open! Sunny skies & high near 36°F. 9 lifts & 37 trails open 9 AM – 4 PM MST.`
+          },
+          {
+            account: `@AZSBUpdates`,
+            timestampAZ: `Dec 18, 2026`,
+            text: `100% of lifts are now open daily! The Humphreys Chairlift opens for the 26/27 season today.`
+          },
+          {
+            account: `@AZSnowbowl`,
+            timestampAZ: `Dec 16, 2026`,
+            text: `A few laps never hurt! The groomers are skiing great, the park is popping, & there's plenty to explore with 8 lifts & 28 trails open while crews focus on ridge-side terrain and Humphreys Chairlift.`
+          },
+          {
+            account: `@AZSnowbowl`,
+            timestampAZ: `Jan 28, 2026`,
+            text: `Basecamp at Snowbowl is 7 miles from the slopes; each night stay comes with 2 FREE lift tickets (passholders get $15 in Bowl Bucks + 15% off).`
+          },
+          {
+            account: `@AZSnowbowl`,
+            timestampAZ: `Jan 20, 2026`,
+            text: `Red Tail Terrain Park opened with one jump, one hip, and six jibs; Family Fridays offer lift tickets/rentals from $20, free Tips & Tricks, cookies & cocoa, and beginner lifts until 5 PM.`
+          }
+        ]
+      },
+      concerts: {
+        venues: [
+          { name: `Sunbar Tempe`, address: `24 West 5th Street, Tempe, AZ 85281`, domain: `sunbaraz.com/events` },
+          { name: `Walter Where?House`, address: `702 N. 21st Ave., Phoenix, AZ 85009`, domain: `walterwherehouse.com` }
+        ],
+        shows: [
+          { id: `sb-1`, venue: `Sunbar Tempe`, room: `Sunbar Patio`, title: `CHRISTMAS HOUSE PARTY`, artists: `Holiday Patio DJs`, dateAZ: `Sat, Dec 26, 2026`, timeAZ: `Evening MST`, price: `See Listing`, age: `21+`, genre: `House`, ticketRoute: `docs.google.com/document/d/1zgVJPFLIjZvSh1u2fGuI2fwZTRefrN7MOBA8v9wypDM/edit` },
+          { id: `ww-1`, venue: `Walter Where?House`, room: `Main Room`, title: `Opiuo, Chmura & Duffrey`, artists: `Opiuo, Chmura, Duffrey · Support: Junior Bumpz`, dateAZ: `Sat, Dec 26, 2026`, timeAZ: `Doors 9:00 PM / Show 9:00 PM MST`, price: `$15.00–$35.00`, age: `21+`, genre: `Electronic`, ticketRoute: `wl.seetickets.us/event/opiuo-chmura-and-duffrey-at-walter-wherehouse/708133` },
+          { id: `sb-2`, venue: `Sunbar Tempe`, room: `Sunbar Patio`, title: `NYE: REGGAETON Y 2000S`, artists: `Perreo Classics & Y2K Bangers All Night`, dateAZ: `Thu, Dec 31, 2026`, timeAZ: `NYE Night MST`, price: `Eventbrite`, age: `21+`, genre: `Reggaeton / Y2K`, ticketRoute: `eventbrite.com/e/reggaeton-y-2000s-new-years-eve-perreo-classics-y2k-bangers-all-night-tickets-2005306045363` },
+          { id: `sb-3`, venue: `Sunbar Tempe`, room: `Sunbar Tempe`, title: `NYE: PROMISCUOUS THROWBACK PARTY`, artists: `2000s Club Bangers NYE`, dateAZ: `Thu, Dec 31, 2026`, timeAZ: `NYE Night MST`, price: `Eventbrite`, age: `21+`, genre: `Throwback / Pop`, ticketRoute: `eventbrite.com/e/promiscuous-nye-2000s-club-bangers-party-tickets-2005172899119` },
+          { id: `ww-2`, venue: `Walter Where?House`, room: `Main Room`, title: `New Years Eve: Mindchatter (DJ set)`, artists: `Mindchatter · Support: Jocy, Peter Blick`, dateAZ: `Thu, Dec 31, 2026`, timeAZ: `Doors 9:00 PM / Show 9:00 PM MST`, price: `$30.00–$60.00`, age: `21+`, genre: `Electronic`, ticketRoute: `wl.seetickets.us/event/new-years-eve-mindchatter-dj-set-at-walter-wherehouse/706863` },
+          { id: `ww-3`, venue: `Walter Where?House`, room: `La Rosa (Walter Presents)`, title: `Mindchatter (DJ set) @ La Rosa`, artists: `Mindchatter · Jocy, Peter Blick`, dateAZ: `Sat, Jan 2, 2027`, timeAZ: `Doors 7:30 PM / Show 8:00 PM MST`, price: `Not Available`, age: `21+`, genre: `Electronic`, ticketRoute: `wl.seetickets.us/event/mindchatter-dj-set-la-rosa/708822` },
+          { id: `sb-4`, venue: `Sunbar Tempe`, room: `Sunbar Tempe`, title: `HAMRO`, artists: `HAMRO`, dateAZ: `Fri, Jan 8, 2027`, timeAZ: `Doors 9:00 PM MST`, price: `Tixr`, age: `21+`, genre: `Bass / Electronic`, ticketRoute: `tixr.com/e/205381` },
+          { id: `ww-4`, venue: `Walter Where?House`, room: `Main Room`, title: `Robag Wruhme (Pampa, Germany)`, artists: `Robag Wruhme · Support: Eli & Floris`, dateAZ: `Fri, Jan 8, 2027`, timeAZ: `Doors 9:00 PM MST (Free before 10:30 PM w/ RSVP)`, price: `$0.00–$12.00`, age: `21+`, genre: `Electronic / Techno`, ticketRoute: `wl.seetickets.us/event/robag-wruhme-pampa-germany-free-before-1030-w-rsvp/712455` },
+          { id: `sb-5`, venue: `Sunbar Tempe`, room: `Sunbar Patio`, title: `Nico Moon on the Patio`, artists: `Nico Moon`, dateAZ: `Sat, Jan 9, 2027`, timeAZ: `Evening MST`, price: `Eventbrite`, age: `21+`, genre: `Country / Live`, ticketRoute: `eventbrite.com/e/nico-moon-on-the-patio-tickets-2007017851421` },
+          { id: `ww-5`, venue: `Walter Where?House`, room: `Main Room`, title: `Gene Farris & Kevin Knapp`, artists: `Gene Farris, Kevin Knapp · Avitas`, dateAZ: `Sat, Jan 9, 2027`, timeAZ: `Doors 9:00 PM / Show 9:00 PM MST`, price: `$15.00–$22.00`, age: `21+`, genre: `House`, ticketRoute: `wl.seetickets.us/event/gene-farris-and-kevin-knapp-at-walter-wherehouse/712192` },
+          { id: `sb-6`, venue: `Sunbar Tempe`, room: `Sunbar Tempe`, title: `Krewella`, artists: `Krewella`, dateAZ: `Fri, Jan 15, 2027`, timeAZ: `Night MST`, price: `Tixr`, age: `21+`, genre: `Electronic`, ticketRoute: `tixr.com/e/206014` },
+          { id: `sb-7`, venue: `Sunbar Tempe`, room: `Sunbar Tempe`, title: `SPAG + Dr. Ushuu`, artists: `Spag Heddy + Dr. Ushuu`, dateAZ: `Sat, Jan 16, 2027`, timeAZ: `Night MST`, price: `Tixr`, age: `21+`, genre: `Dubstep / Bass`, ticketRoute: `tixr.com/e/212158` },
+          { id: `sb-8`, venue: `Sunbar Tempe`, room: `Sunbar Tempe`, title: `United We Dance: The Ultimate Rave Experience`, artists: `United We Dance`, dateAZ: `Fri, Jan 22, 2027`, timeAZ: `Night MST`, price: `Eventbrite`, age: `21+`, genre: `Rave / EDM`, ticketRoute: `eventbrite.com/e/united-we-dance-the-ultimate-rave-experience-ages-21-tickets-2005992920826` },
+          { id: `sb-9`, venue: `Sunbar Tempe`, room: `Margaret T. Hance Park`, title: `SUN RUN CLUB: Diplo's Run Club Sign Up`, artists: `Diplo's Run Club`, dateAZ: `Sat, Jan 23, 2027`, timeAZ: `Morning MST`, price: `Registration`, age: `All Ages`, genre: `Run Club / Music`, ticketRoute: `sunrunclub.run/diplo` },
+          { id: `sb-10`, venue: `Sunbar Tempe`, room: `Sunbar Tempe`, title: `MALAA`, artists: `MALAA`, dateAZ: `Sat, Jan 23, 2027`, timeAZ: `Night MST`, price: `Tixr (Relentless Beats)`, age: `21+`, genre: `Bass House`, ticketRoute: `tixr.com/groups/relentlessbeats/events/malaa-215517` },
+          { id: `sb-11`, venue: `Sunbar Tempe`, room: `Sunbar Tempe`, title: `Hills`, artists: `Hills`, dateAZ: `Fri, Jan 29, 2027`, timeAZ: `Night MST`, price: `Tixr (Relentless Beats)`, age: `21+`, genre: `Electronic`, ticketRoute: `tixr.com/groups/relentlessbeats/events/hills-215452` },
+          { id: `sb-12`, venue: `Sunbar Tempe`, room: `Sunbar Patio`, title: `PROMISCUOUS: A 2000's CLUB BANGERS THROWBACKS PARTY`, artists: `2000s Club Bangers`, dateAZ: `Sat, Jan 30, 2027`, timeAZ: `Night MST`, price: `Eventbrite`, age: `21+`, genre: `Throwback`, ticketRoute: `eventbrite.com/e/promiscuous-a-2000s-club-bangers-throwbacks-party-tickets-2005423354237` },
+          { id: `sb-13`, venue: `Sunbar Tempe`, room: `Sunbar Tempe`, title: `What So Not`, artists: `What So Not`, dateAZ: `Sat, Jan 30, 2027`, timeAZ: `Night MST`, price: `Tixr (Relentless Beats)`, age: `21+`, genre: `Electronic / Trap`, ticketRoute: `tixr.com/groups/relentlessbeats/events/what-so-not-216179` },
+          { id: `sb-14`, venue: `Sunbar Tempe`, room: `Sunbar Tempe`, title: `Delta Heavy`, artists: `Delta Heavy`, dateAZ: `Fri, Feb 19, 2027`, timeAZ: `Night MST`, price: `Tixr`, age: `21+`, genre: `Drum & Bass`, ticketRoute: `tixr.com/e/218553` },
+          { id: `sb-15`, venue: `Sunbar Tempe`, room: `Sunbar Patio`, title: `Bushbaby`, artists: `Bushbaby`, dateAZ: `Sat, Feb 20, 2027`, timeAZ: `Night MST`, price: `Tixr (Relentless Beats)`, age: `21+`, genre: `UKG / House`, ticketRoute: `tixr.com/groups/relentlessbeats/events/bushbaby-213934` },
+          { id: `sb-16`, venue: `Sunbar Tempe`, room: `Sunbar Tempe`, title: `Country Day Party`, artists: `Country Day Party Tempe`, dateAZ: `Sat, Mar 6, 2027`, timeAZ: `Daytime MST`, price: `Fatsoma`, age: `21+`, genre: `Country`, ticketRoute: `fatsoma.com/e/zq9cj0eh/country-day-party-tempe-az` },
+          { id: `sb-17`, venue: `Sunbar Tempe`, room: `Sunbar Patio`, title: `This Never Happened`, artists: `This Never Happened Showcase`, dateAZ: `Sun, Mar 7, 2027`, timeAZ: `Evening MST`, price: `Tixr`, age: `21+`, genre: `Melodic House`, ticketRoute: `tixr.com/e/214411` },
+          { id: `sb-18`, venue: `Sunbar Tempe`, room: `Sunbar Tempe`, title: `Simula`, artists: `Simula`, dateAZ: `Sat, Mar 13, 2027`, timeAZ: `Night MST`, price: `Tixr`, age: `21+`, genre: `Drum & Bass`, ticketRoute: `tixr.com/e/218557` }
+        ]
+      },
+      smartertrader: {
+        profile: {
+          name: `Sam Parikh`,
+          handle: `@smartertrader`,
+          bio: `Sam Parikh — GOAT Options trader — 35+ Years. Outside the box Thinker. Just opinions, thoughts, and comments. NOT investment advice.`,
+          location: `Texas, USA`,
+          site: `smartertrading411.com`,
+          joined: `August 2009`,
+          totalPosts: `147.6K`,
+          followers: `121.1K`,
+          following: `7,515`
+        },
+        posts: [
+          {
+            id: `sp-1`,
+            category: `Market & Tickers`,
+            tickers: [`$SPX`, `CHIPS`],
+            timestampAZ: `Dec 21, 2026 · MST`,
+            pinned: false,
+            text: `$SPX targeting 7379. If chip stocks POP, we could get there! Short trading week ahead... Christmas week means VERY thin volume as most traders take time off.`,
+            replies: 1, reposts: 2, likes: 18, views: 13450
+          },
+          {
+            id: `sp-2`,
+            category: `Market & Tickers`,
+            tickers: [`$CRWD`],
+            timestampAZ: `Dec 21, 2026 · MST`,
+            pinned: false,
+            text: `Crwd time`,
+            replies: 2, reposts: 4, likes: 85, views: 18415
+          },
+          {
+            id: `sp-3`,
+            category: `Market & Tickers`,
+            tickers: [`$SPX`],
+            timestampAZ: `Dec 20, 2026 · MST`,
+            pinned: false,
+            text: `7500 w be fun …`,
+            replies: 7, reposts: 3, likes: 124, views: 23753
+          },
+          {
+            id: `sp-4`,
+            category: `Trading Discipline`,
+            tickers: [`#YearRecap`],
+            timestampAZ: `Dec 21, 2026 · 21h ago MST`,
+            pinned: false,
+            text: `#YearRecap Especially tailored for those with smaller accounts: these 2026 trades started with entry prices under $1 and delivered great results. Big wins don't need big accounts!`,
+            replies: 1, reposts: 2, likes: 26, views: 12264
+          },
+          {
+            id: `sp-5`,
+            category: `Macro / News`,
+            tickers: [`AI`, `GPUs`],
+            timestampAZ: `Dec 19, 2026 · MST`,
+            pinned: false,
+            text: `This is important — Re-quoting BullRush: Citadel Securities is bullish on AI again for the first time since the summer. Companies are raising AI budgets after 4 flat months, customers pay more for top models, GPUs remain scarce, and AI stocks got cheaper.`,
+            replies: 2, reposts: 11, likes: 117, views: 18669
+          },
+          {
+            id: `sp-6`,
+            category: `Macro / News`,
+            tickers: [`FDIC`, `CYBER`],
+            timestampAZ: `Dec 19, 2026 · MST`,
+            pinned: false,
+            text: `This is true. Can someone verify — Re-quoting Bitcoin News: FDIC deposit insurance ($250,000 coverage) applies only if an insured bank fails; it does not reimburse customers for money stolen via cyberattacks, hacking, phishing, or fraud.`,
+            replies: 22, reposts: 12, likes: 74, views: 30964
+          },
+          {
+            id: `sp-7`,
+            category: `Macro / News`,
+            tickers: [`SEC`, `CBOE`],
+            timestampAZ: `Dec 18, 2026 · MST`,
+            pinned: false,
+            text: `Commenting on SEC rescinding the 21-year-old rule requiring stock trades to honor better prices available on other exchanges: Watch spread execution closely if one venue quotes $2 and another quotes $1.`,
+            replies: 4, reposts: 9, likes: 105, views: 25726
+          },
+          {
+            id: `sp-8`,
+            category: `Market & Tickers`,
+            tickers: [`$SPX`, `#Only1Sam`],
+            timestampAZ: `Dec 18, 2026 · MST`,
+            pinned: false,
+            text: `DID YOU LISTEN?! $SPX went from 5 to 30... +250K in profits! Live Morning Calls cover the day's setup, news impacts, price points, and fair value before the bell rings.`,
+            replies: 4, reposts: 1, likes: 28, views: 12288
+          },
+          {
+            id: `sp-9`,
+            category: `Market & Tickers`,
+            tickers: [`$MRNA`],
+            timestampAZ: `Dec 18, 2026 · MST`,
+            pinned: false,
+            text: `mrna can run 20 maybe 30 people scared of a secondary but if that fades its 272`,
+            replies: 2, reposts: 0, likes: 29, views: 12764
+          },
+          {
+            id: `sp-10`,
+            category: `Market & Tickers`,
+            tickers: [`$MU`],
+            timestampAZ: `Dec 18, 2026 · MST`,
+            pinned: false,
+            text: `if mu buyback start in last hr can run 30`,
+            replies: 10, reposts: 1, likes: 82, views: 16505
+          },
+          {
+            id: `sp-11`,
+            category: `Trading Discipline`,
+            tickers: [`SPREADS`],
+            timestampAZ: `Dec 19, 2026 · MST`,
+            pinned: false,
+            text: `Remember execution discipline: if bid is at 1 and ask is at 4, don't blindly lift 4.`,
+            replies: 8, reposts: 9, likes: 112, views: 21553
+          },
+          {
+            id: `sp-12`,
+            category: `Pinned / Recap`,
+            tickers: [`SmarterTrading411`],
+            timestampAZ: `Aug 22, 2018 · Pinned`,
+            pinned: true,
+            text: `Pinned Post: SmarterTrading411 — Watch our core options trading strategy breakdown over and over to sharpen market perspective.`,
+            replies: 181, reposts: 397, likes: 2337, views: 0
+          }
+        ]
+      }
+    };
+
+    /* =========================================================================
+       2. MODULAR SITES REGISTRY (Easy to add, reorder, or remove Sites)
+       ========================================================================= */
+    const SITES_REGISTRY = [
+      {
+        id: `spacex`,
+        title: `SpaceX Launches`,
+        shortCode: `SPX`,
+        themeSlug: `spacex`,
+        themeLabel: `THEME: SPACEX TELEMETRY`,
+        enabled: true,
+        render: renderSpaceXSite
+      },
+      {
+        id: `snowbowl`,
+        title: `Arizona Snowbowl`,
+        shortCode: `SNOW`,
+        themeSlug: `snowbowl`,
+        themeLabel: `THEME: SNOWBOWL ALPINE REPORT`,
+        enabled: true,
+        render: renderSnowbowlSite
+      },
+      {
+        id: `concerts`,
+        title: `AZ Concerts`,
+        shortCode: `LIVE`,
+        themeSlug: `concerts`,
+        themeLabel: `THEME: SUNBAR & WALTER NIGHTLIFE`,
+        enabled: true,
+        render: renderConcertsSite
+      },
+      {
+        id: `smartertrader`,
+        title: `Sam Parikh (@smartertrader)`,
+        shortCode: `X-TAPE`,
+        themeSlug: `smartertrader`,
+        themeLabel: `THEME: TRADER TAPE TERMINAL`,
+        enabled: true,
+        render: renderSmarterTraderSite
+      }
+    ];
+
+    /* =========================================================================
+       3. RUNTIME STATE (Persisted via notebookAppApi)
+       ========================================================================= */
+    let liveData = JSON.parse(JSON.stringify(BASELINE_DATA));
+    let appState = {
+      activeSiteId: `spacex`,
+      disabledSiteIds: [],
+      customSites: [],
+      bookmarkedShowIds: [],
+      spacexFilterVehicle: `All`,
+      spacexFilterSite: `All`,
+      spacexSearch: ``,
+      snowbowlTrailStatus: `All`,
+      snowbowlTrailLift: `All`,
+      snowbowlGroomedOnly: false,
+      snowbowlFeedFilter: `All`,
+      concertVenueFilter: `All`,
+      concertSearch: ``,
+      traderCatFilter: `All`,
+      traderSearch: ``,
+      endpoints: {
+        kdvtWeatherUrl: ``,
+        smarterTraderFeedUrl: ``
+      }
+    };
+
+    /* =========================================================================
+       4. ARIZONA TIME (America/Phoenix MST) CLOCK & T- / T+ TIMERS
+       ========================================================================= */
+    function formatArizonaClock(dateObj) {
+      const timeFmt = new Intl.DateTimeFormat(`en-US`, {
+        timeZone: `America/Phoenix`,
+        hour: `2-digit`,
+        minute: `2-digit`,
+        second: `2-digit`,
+        hour12: true
+      });
+      const dateFmt = new Intl.DateTimeFormat(`en-US`, {
+        timeZone: `America/Phoenix`,
+        weekday: `short`,
+        month: `short`,
+        day: `numeric`,
+        year: `numeric`
+      });
+      return {
+        timeStr: `${timeFmt.format(dateObj)} MST`,
+        dateStr: `${dateFmt.format(dateObj)} · UTC-7 (No DST)`
+      };
+    }
+
+    function formatMissionTimer(isoStr, nowMs) {
+      const targetMs = Date.parse(isoStr);
+      if (Number.isNaN(targetMs)) return `T- TBD`;
+      const diffSec = Math.floor((targetMs - nowMs) / 1000);
+      const isFuture = diffSec > 0;
+      const absSec = Math.abs(diffSec);
+      const days = Math.floor(absSec / 86400);
+      const hrs = Math.floor((absSec % 86400) / 3600);
+      const mins = Math.floor((absSec % 3600) / 60);
+      const secs = absSec % 60;
+      const pad = function(n) { return String(n).padStart(2, `0`); };
+      const prefix = isFuture ? `T-` : `T+`;
+      if (days > 0) {
+        return `${prefix} ${days}d ${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+      }
+      return `${prefix} ${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+    }
+
+    function formatAZDateTime(isoStr) {
+      const d = new Date(isoStr);
+      if (Number.isNaN(d.getTime())) return isoStr;
+      return new Intl.DateTimeFormat(`en-US`, {
+        timeZone: `America/Phoenix`,
+        month: `short`,
+        day: `numeric`,
+        year: `numeric`,
+        hour: `numeric`,
+        minute: `2-digit`,
+        hour12: true
+      }).format(d) + ` MST`;
+    }
+
+    function updateClockAndTimers() {
+      const now = new Date();
+      const nowMs = now.getTime();
+      const az = formatArizonaClock(now);
+      const timeEl = document.getElementById(`az-clock-time`);
+      const dateEl = document.getElementById(`az-clock-date`);
+      if (timeEl) timeEl.textContent = az.timeStr;
+      if (dateEl) dateEl.textContent = az.dateStr;
+
+      const timers = document.querySelectorAll(`[data-mission-iso]`);
+      timers.forEach(function(el) {
+        const iso = el.getAttribute(`data-mission-iso`);
+        if (iso) {
+          el.textContent = formatMissionTimer(iso, nowMs);
+        }
+      });
+    }
+
+    /* =========================================================================
+       5. DATA.JSON HYDRATION & BROWSER LIVE ENDPOINT FETCHING
+       ========================================================================= */
+    function setSyncFeedback(text, isErr) {
+      const el = document.getElementById(`sync-feedback`);
+      if (!el) return;
+      el.textContent = text;
+      el.classList.toggle(`is-error`, Boolean(isErr));
+    }
+
+    function renderKdvtWeather() {
+      const w = liveData.kdvtWeather || BASELINE_DATA.kdvtWeather;
+      const setTxt = function(id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+      setTxt(`kdvt-station-label`, w.station || `KDVT · Deer Valley Airport, Phoenix AZ`);
+      setTxt(`kdvt-temp`, `${w.tempF}°F`);
+      setTxt(`kdvt-cond`, w.condition || `Clear`);
+      setTxt(`kdvt-wind`, `${w.windDir || ``} ${w.windMph} mph`.trim());
+      setTxt(`kdvt-dew`, `${w.dewPointF}°F`);
+      setTxt(`kdvt-vis`, `${w.visibilityMi} mi`);
+      setTxt(`kdvt-press`, `${w.pressureInHg} inHg`);
+      setTxt(`kdvt-forecast-line`, `Elev ${w.elevationFt} ft MSL · High ${w.highF}°F / Low ${w.lowF}°F · ${w.observedAtAZ}`);
+      setTxt(`kdvt-source-badge`, w.sourceLabel || `US UNITS · °F / MPH`);
+    }
+
+    function deepMergeSection(target, incoming) {
+      if (!incoming || typeof incoming !== `object`) return target;
+      Object.keys(incoming).forEach(function(k) {
+        if (incoming[k] !== undefined && incoming[k] !== null) {
+          target[k] = incoming[k];
+        }
+      });
+      return target;
+    }
+
+    async function refreshAllFromSources() {
+      const badge = document.getElementById(`hydration-badge`);
+      const detail = document.getElementById(`hydration-detail`);
+      setSyncFeedback(`Checking ./data.json…`, false);
+
+      let hydratedFromJson = false;
+      try {
+        const resp = await fetch(`./data.json`, { cache: `no-store` });
+        if (resp.ok) {
+          const json = await resp.json();
+          if (json.kdvtWeather) liveData.kdvtWeather = deepMergeSection(liveData.kdvtWeather, json.kdvtWeather);
+          if (json.spacex) liveData.spacex = deepMergeSection(liveData.spacex, json.spacex);
+          if (json.snowbowl) liveData.snowbowl = deepMergeSection(liveData.snowbowl, json.snowbowl);
+          if (json.concerts) liveData.concerts = deepMergeSection(liveData.concerts, json.concerts);
+          if (json.smartertrader) liveData.smartertrader = deepMergeSection(liveData.smartertrader, json.smartertrader);
+          if (json.endpoints) liveData.endpoints = deepMergeSection(liveData.endpoints, json.endpoints);
+          hydratedFromJson = true;
+        }
+      } catch (_err) {
+        // Standalone or local mode where ./data.json is not hosted
+      }
+
+      const kdvtEndpoint = (appState.endpoints && appState.endpoints.kdvtWeatherUrl) || (liveData.endpoints && liveData.endpoints.kdvtWeatherUrl) || ``;
+      let fetchedWeatherLive = false;
+      if (kdvtEndpoint && kdvtEndpoint.startsWith(`https://`)) {
+        try {
+          const wResp = await fetch(kdvtEndpoint, { cache: `no-store` });
+          if (wResp.ok) {
+            const wJson = await wResp.json();
+            if (typeof wJson.tempF === `number`) {
+              liveData.kdvtWeather = deepMergeSection(liveData.kdvtWeather, wJson);
+              liveData.kdvtWeather.sourceLabel = `LIVE BROWSER FETCH (°F)`;
+              fetchedWeatherLive = true;
+            }
+          }
+        } catch (_wErr) {
+          // Keep baseline / data.json weather
+        }
+      }
+
+      const xEndpoint = (appState.endpoints && appState.endpoints.smarterTraderFeedUrl) || (liveData.endpoints && liveData.endpoints.smarterTraderFeedUrl) || ``;
+      if (xEndpoint && xEndpoint.startsWith(`https://`)) {
+        try {
+          const xResp = await fetch(xEndpoint, { cache: `no-store` });
+          if (xResp.ok) {
+            const xJson = await xResp.json();
+            if (Array.isArray(xJson.posts)) {
+              liveData.smartertrader.posts = xJson.posts;
+            }
+          }
+        } catch (_xErr) {
+          // Keep baseline / data.json posts
+        }
+      }
+
+      const azNow = formatArizonaClock(new Date()).timeStr;
+      if (badge) {
+        badge.textContent = hydratedFromJson ? `HYDRATED VIA DATA.JSON` : (fetchedWeatherLive ? `LIVE KDVT ENDPOINT` : `BASELINE + DATA.JSON READY`);
+      }
+      if (detail) {
+        detail.textContent = hydratedFromJson
+          ? `Loaded ./data.json at ${azNow}`
+          : `No local ./data.json detected — showing verified baseline (checked ${azNow})`;
+      }
+      setSyncFeedback(hydratedFromJson ? `Refreshed from data.json` : `Ready (baseline active)`, false);
+
+      renderKdvtWeather();
+      renderActiveSite();
+    }
+
+    /* =========================================================================
+       6. STATE PERSISTENCE (notebookAppApi)
+       ========================================================================= */
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (_e) {
+          // Safe fallback if host is unavailable
+        }
+      }
+    }
+
+    async function loadPersistedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = deepMergeSection(appState, saved);
+          }
+        } catch (_e) {
+          // Use defaults
+        }
+      }
+    }
+
+    /* =========================================================================
+       7. MODULAR SITES MANAGEMENT & THEME SHIFTING
+       ========================================================================= */
+    function getAllSites() {
+      const custom = (appState.customSites || []).map(function(c) {
+        return {
+          id: c.id,
+          title: c.title,
+          shortCode: c.shortCode || `CUSTOM`,
+          themeSlug: c.themeSlug || `spacex`,
+          themeLabel: `THEME: ${(c.themeSlug || `CUSTOM`).toUpperCase()}`,
+          isCustom: true,
+          dataKey: c.dataKey || ``,
+          render: function() { return renderCustomSite(c); }
+        };
+      });
+      return SITES_REGISTRY.concat(custom);
+    }
+
+    function getActiveSites() {
+      const disabled = new Set(appState.disabledSiteIds || []);
+      return getAllSites().filter(function(s) { return !disabled.has(s.id); });
+    }
+
+    function selectSite(siteId) {
+      const activeSites = getActiveSites();
+      const target = activeSites.find(function(s) { return s.id === siteId; }) || activeSites[0];
+      if (!target) return;
+      appState.activeSiteId = target.id;
+      document.documentElement.setAttribute(`data-site-theme`, target.themeSlug);
+      const ind = document.getElementById(`active-theme-indicator`);
+      if (ind) ind.textContent = target.themeLabel;
+      renderSiteTabs();
+      renderActiveSite();
+      persistState();
+    }
+
+    function renderSiteTabs() {
+      const bar = document.getElementById(`sites-tab-bar`);
+      const countEl = document.getElementById(`sites-count-label`);
+      if (!bar) return;
+      const sites = getActiveSites();
+      if (countEl) countEl.textContent = `${sites.length} ACTIVE SITE${sites.length === 1 ? `` : `S`}`;
+
+      bar.innerHTML = sites.map(function(site) {
+        const isSel = site.id === appState.activeSiteId;
+        return `<button type="button" role="tab" aria-selected="${isSel ? `true` : `false`}" class="site-tab-btn" onclick="selectSite('${escapeAttr(site.id)}')">
+          <span>${escapeHtml(site.title)}</span>
+          <span class="site-tab-code">[${escapeHtml(site.shortCode)}]</span>
+        </button>`;
+      }).join(``);
+    }
+
+    function renderSitesManager() {
+      const list = document.getElementById(`sites-manager-list`);
+      if (!list) return;
+      const disabled = new Set(appState.disabledSiteIds || []);
+      const all = getAllSites();
+      list.innerHTML = all.map(function(site) {
+        const isEnabled = !disabled.has(site.id);
+        return `<div class="kpi-tile">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+            <strong>${escapeHtml(site.title)}</strong>
+            <span class="badge ${isEnabled ? `badge-positive` : `badge-warning`}">${isEnabled ? `ACTIVE` : `HIDDEN`}</span>
+          </div>
+          <div class="data-label">ID: ${escapeHtml(site.id)} · Theme: ${escapeHtml(site.themeSlug)}</div>
+          <div style="display:flex;gap:var(--space-xs);margin-top:var(--space-xs);">
+            <button type="button" class="btn btn-compact" onclick="toggleSiteVisibility('${escapeAttr(site.id)}')">
+              ${isEnabled ? `Remove from Tabs` : `Restore Tab`}
+            </button>
+            ${site.isCustom ? `<button type="button" class="btn btn-compact" onclick="deleteCustomSite('${escapeAttr(site.id)}')">Delete</button>` : ``}
+          </div>
+        </div>`;
+      }).join(``);
+    }
+
+    function toggleSiteVisibility(siteId) {
+      const disabled = new Set(appState.disabledSiteIds || []);
+      if (disabled.has(siteId)) {
+        disabled.delete(siteId);
+      } else {
+        const currentlyActive = getActiveSites();
+        if (currentlyActive.length <= 1) {
+          const msg = document.getElementById(`site-add-msg`);
+          if (msg) msg.textContent = `At least one Site tab must remain active.`;
+          return;
+        }
+        disabled.add(siteId);
+      }
+      appState.disabledSiteIds = Array.from(disabled);
+      const remaining = getActiveSites();
+      if (!remaining.some(function(s) { return s.id === appState.activeSiteId; }) && remaining[0]) {
+        appState.activeSiteId = remaining[0].id;
+      }
+      selectSite(appState.activeSiteId);
+      renderSitesManager();
+      persistState();
+    }
+
+    function addCustomSite() {
+      const titleEl = document.getElementById(`new-site-title`);
+      const codeEl = document.getElementById(`new-site-code`);
+      const themeEl = document.getElementById(`new-site-theme`);
+      const keyEl = document.getElementById(`new-site-key`);
+      const msgEl = document.getElementById(`site-add-msg`);
+      const title = titleEl ? titleEl.value.trim() : ``;
+      if (!title) {
+        if (msgEl) {
+          msgEl.textContent = `Enter a Site Tab Title before adding.`;
+          msgEl.classList.add(`is-error`);
+        }
+        return;
+      }
+      const id = `custom-${Date.now()}`;
+      appState.customSites = appState.customSites || [];
+      appState.customSites.push({
+        id: id,
+        title: title,
+        shortCode: (codeEl && codeEl.value.trim()) ? codeEl.value.trim().toUpperCase() : `FEED`,
+        themeSlug: themeEl ? themeEl.value : `spacex`,
+        dataKey: keyEl ? keyEl.value.trim() : ``
+      });
+      if (titleEl) titleEl.value = ``;
+      if (codeEl) codeEl.value = ``;
+      if (keyEl) keyEl.value = ``;
+      if (msgEl) {
+        msgEl.textContent = `Added "${title}" to modular Sites registry.`;
+        msgEl.classList.remove(`is-error`);
+      }
+      renderSitesManager();
+      selectSite(id);
+      persistState();
+    }
+
+    function deleteCustomSite(siteId) {
+      appState.customSites = (appState.customSites || []).filter(function(s) { return s.id !== siteId; });
+      if (appState.activeSiteId === siteId) {
+        appState.activeSiteId = `spacex`;
+      }
+      renderSitesManager();
+      selectSite(appState.activeSiteId);
+      persistState();
+    }
+
+    function toggleDrawer(drawerId) {
+      const el = document.getElementById(drawerId);
+      if (!el) return;
+      const willOpen = el.hasAttribute(`hidden`);
+      if (willOpen) {
+        el.removeAttribute(`hidden`);
+        if (drawerId === `drawer-sites`) renderSitesManager();
+        if (drawerId === `drawer-github`) populateGithubDrawer();
+      } else {
+        el.setAttribute(`hidden`, ``);
+      }
+    }
+
+    function populateGithubDrawer() {
+      const kdvtIn = document.getElementById(`cfg-kdvt-endpoint`);
+      const xIn = document.getElementById(`cfg-x-endpoint`);
+      if (kdvtIn) kdvtIn.value = (appState.endpoints && appState.endpoints.kdvtWeatherUrl) || ``;
+      if (xIn) xIn.value = (appState.endpoints && appState.endpoints.smarterTraderFeedUrl) || ``;
+      const pre = document.getElementById(`schema-preview`);
+      if (pre) {
+        const sample = {
+          generatedAtAZ: `2026-12-22 10:00:00 MST`,
+          kdvtWeather: liveData.kdvtWeather,
+          concerts: { shows: [`...Sunbar & Walter Where?House array`] },
+          smartertrader: { posts: [`...X posts with Arizona Time timestamps`] },
+          snowbowl: { snowfall: liveData.snowbowl.snowfall, weather: liveData.snowbowl.weather },
+          spacex: { upcoming: [`...launches`] }
+        };
+        pre.textContent = JSON.stringify(sample, null, 2);
+      }
+    }
+
+    function saveEndpointConfig() {
+      const kdvtIn = document.getElementById(`cfg-kdvt-endpoint`);
+      const xIn = document.getElementById(`cfg-x-endpoint`);
+      appState.endpoints = {
+        kdvtWeatherUrl: kdvtIn ? kdvtIn.value.trim() : ``,
+        smarterTraderFeedUrl: xIn ? xIn.value.trim() : ``
+      };
+      persistState();
+      refreshAllFromSources();
+    }
+
+    function downloadSampleDataJson() {
+      const jsonStr = JSON.stringify(BASELINE_DATA, null, 2);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: jsonStr,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `data.json`
+        });
+      } else {
+        const blob = new Blob([jsonStr], { type: `application/json` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `data.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+      setSyncFeedback(`Exported data.json template`, false);
+    }
+
+    /* =========================================================================
+       8. SITE #1: SPACEX LAUNCHES RENDERER
+       ========================================================================= */
+    function setSpacexFilter(type, value) {
+      if (type === `vehicle`) appState.spacexFilterVehicle = value;
+      if (type === `site`) appState.spacexFilterSite = value;
+      if (type === `search`) appState.spacexSearch = value;
+      renderActiveSite();
+      persistState();
+    }
+
+    function renderSpaceXSite() {
+      const sx = liveData.spacex;
+      const nowMs = Date.now();
+      const q = (appState.spacexSearch || ``).toLowerCase().trim();
+
+      const matchesFilter = function(item) {
+        if (appState.spacexFilterVehicle !== `All` && !item.vehicle.includes(appState.spacexFilterVehicle)) return false;
+        if (appState.spacexFilterSite !== `All` && !item.launchSite.includes(appState.spacexFilterSite)) return false;
+        if (q) {
+          const hay = `${item.mission} ${item.vehicle} ${item.launchSite} ${item.orbit} ${item.description}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      };
+
+      const upcomingFiltered = (sx.upcoming || []).filter(matchesFilter);
+      const completedFiltered = (sx.completed || []).filter(matchesFilter);
+
+      return `
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="data-label">Site #1 · Aerospace Telemetry &amp; Flight Manifest</div>
+              <h2 class="section-title">SpaceX Launches — Live Arizona Time Telemetry</h2>
+              <p class="section-subtitle">Expanded mission profiles with vehicle, pad, target orbit, recovery zone, and live T- / T+ counters synchronized to America/Phoenix (MST).</p>
+            </div>
+            <span class="badge badge-primary">Total Logged: ${sx.stats.catalogTotal} Missions</span>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-tile">
+              <span class="data-label">Ongoing Missions</span>
+              <span class="kpi-val">${sx.stats.ongoingMissions}</span>
+              <span class="kpi-note">Crew-13 On-Orbit · Return Apr 2027</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="data-label">Completed Missions</span>
+              <span class="kpi-val">${sx.stats.completedMissions}</span>
+              <span class="kpi-note">Orbital &amp; Test Flights</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="data-label">Total Landings</span>
+              <span class="kpi-val">${sx.stats.totalLandings}</span>
+              <span class="kpi-note">Droneship · LZ · Mechazilla</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="data-label">Total Reflights</span>
+              <span class="kpi-val">${sx.stats.totalReflights}</span>
+              <span class="kpi-note">Reused First-Stage Boosters</span>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <div class="field-group">
+              <label class="field-label" for="sx-search">Search Mission / Orbit / Pad</label>
+              <input class="field-input" id="sx-search" type="text" value="${escapeAttr(appState.spacexSearch || ``)}" placeholder="Search Starlink, USSF, NROL, Starship…" oninput="setSpacexFilter('search', this.value)">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="sx-vehicle">Vehicle Filter</label>
+              <select class="field-select" id="sx-vehicle" onchange="setSpacexFilter('vehicle', this.value)">
+                ${[`All`, `Falcon 9`, `Starship`].map(function(v) {
+                  return `<option value="${v}" ${appState.spacexFilterVehicle === v ? `selected` : ``}>${v}</option>`;
+                }).join(``)}
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="sx-site">Launch Site Filter</label>
+              <select class="field-select" id="sx-site" onchange="setSpacexFilter('site', this.value)">
+                ${[`All`, `Starbase`, `SLC-4E`, `SLC-40`, `LC-39A`].map(function(s) {
+                  return `<option value="${s}" ${appState.spacexFilterSite === s ? `selected` : ``}>${s}</option>`;
+                }).join(``)}
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="section-title">Upcoming Launches &amp; Active On-Orbit</h3>
+              <p class="section-subtitle">Live T- countdown and T+ elapsed telemetry computed in Arizona Time (MST).</p>
+            </div>
+            <span class="badge">${upcomingFiltered.length + (sx.onOrbit || []).length} Active / Upcoming</span>
+          </div>
+
+          <div class="card-grid">
+            ${(sx.onOrbit || []).map(function(m) {
+              return `<article class="launch-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);">
+                  <span class="badge badge-positive">${escapeHtml(m.status)}</span>
+                  <span class="timer-readout" data-mission-iso="${escapeAttr(m.launchIso)}">${formatMissionTimer(m.launchIso, nowMs)}</span>
+                </div>
+                <h4 class="section-title" style="font-size:1.15rem;">${escapeHtml(m.mission)}</h4>
+                <p style="margin:0;color:var(--on-surface-variant);">${escapeHtml(m.description)}</p>
+                <div class="meta-grid">
+                  <div class="meta-item"><span class="data-label">Vehicle</span><span class="meta-item-val">${escapeHtml(m.vehicle)}</span></div>
+                  <div class="meta-item"><span class="data-label">Launch Site</span><span class="meta-item-val">${escapeHtml(m.launchSite)}</span></div>
+                  <div class="meta-item"><span class="data-label">Orbit</span><span class="meta-item-val">${escapeHtml(m.orbit)}</span></div>
+                  <div class="meta-item"><span class="data-label">Return Window</span><span class="meta-item-val">${escapeHtml(m.returnWindow)}</span></div>
+                </div>
+              </article>`;
+            }).join(``)}
+
+            ${upcomingFiltered.map(function(m, idx) {
+              return `<article class="launch-card ${idx === 0 ? `is-featured` : ``}">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+                  <span class="badge ${idx === 0 ? `badge-warning` : `badge-primary`}">${escapeHtml(m.status)}</span>
+                  <span class="timer-readout" data-mission-iso="${escapeAttr(m.launchIso)}">${formatMissionTimer(m.launchIso, nowMs)}</span>
+                </div>
+                <h4 class="section-title" style="font-size:1.15rem;">${escapeHtml(m.mission)}</h4>
+                <p style="margin:0;color:var(--on-surface-variant);">${escapeHtml(m.description)}</p>
+                <div class="meta-grid">
+                  <div class="meta-item"><span class="data-label">Vehicle</span><span class="meta-item-val">${escapeHtml(m.vehicle)}</span></div>
+                  <div class="meta-item"><span class="data-label">Launch Complex</span><span class="meta-item-val">${escapeHtml(m.launchSite)}</span></div>
+                  <div class="meta-item"><span class="data-label">Landing / Recovery</span><span class="meta-item-val">${escapeHtml(m.landingSite)}</span></div>
+                  <div class="meta-item"><span class="data-label">Target Orbit</span><span class="meta-item-val">${escapeHtml(m.orbit)}</span></div>
+                  <div class="meta-item"><span class="data-label">AZ Time Window</span><span class="meta-item-val">${escapeHtml(m.dateDisplayAZ)}</span></div>
+                </div>
+              </article>`;
+            }).join(``)}
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="section-title">Completed Missions (Recent 10 of ${sx.stats.catalogTotal})</h3>
+              <p class="section-subtitle">Expanded orbital details, recovery site, and live T+ elapsed time since liftoff.</p>
+            </div>
+            <span class="badge">${completedFiltered.length} Shown</span>
+          </div>
+          <div class="card-grid">
+            ${completedFiltered.map(function(m) {
+              return `<article class="launch-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+                  <span class="badge badge-positive">${escapeHtml(m.status)}</span>
+                  <span class="timer-readout" data-mission-iso="${escapeAttr(m.launchIso)}">${formatMissionTimer(m.launchIso, nowMs)}</span>
+                </div>
+                <h4 class="section-title" style="font-size:1.1rem;">${escapeHtml(m.mission)}</h4>
+                <p style="margin:0;color:var(--on-surface-variant);font-size:0.9rem;">${escapeHtml(m.description)}</p>
+                <div class="meta-grid">
+                  <div class="meta-item"><span class="data-label">Vehicle</span><span class="meta-item-val">${escapeHtml(m.vehicle)}</span></div>
+                  <div class="meta-item"><span class="data-label">Launch Site</span><span class="meta-item-val">${escapeHtml(m.launchSite)}</span></div>
+                  <div class="meta-item"><span class="data-label">Landing Site</span><span class="meta-item-val">${escapeHtml(m.landingSite)}</span></div>
+                  <div class="meta-item"><span class="data-label">Orbit / Type</span><span class="meta-item-val">${escapeHtml(m.orbit)}</span></div>
+                  <div class="meta-item"><span class="data-label">Date (AZ)</span><span class="meta-item-val">${escapeHtml(m.dateDisplayAZ)}</span></div>
+                </div>
+              </article>`;
+            }).join(``)}
+          </div>
+        </section>
+
+        <section class="panel">
+          <h3 class="section-title">Active SpaceX Launch Complexes</h3>
+          <div class="card-grid">
+            ${(sx.sites || []).map(function(site) {
+              return `<div class="kpi-tile">
+                <span class="data-label">${escapeHtml(site.pads)}</span>
+                <strong style="font-family:var(--font-headline);font-size:1.1rem;">${escapeHtml(site.name)}</strong>
+                <span style="color:var(--on-surface-variant);font-size:0.9rem;">${escapeHtml(site.summary)}</span>
+              </div>`;
+            }).join(``)}
+          </div>
+        </section>
+      `;
+    }
+
+    /* =========================================================================
+       9. SITE #2: ARIZONA SNOWBOWL SNOW REPORT RENDERER
+       ========================================================================= */
+    function setSnowbowlFilter(key, val) {
+      if (key === `status`) appState.snowbowlTrailStatus = val;
+      if (key === `lift`) appState.snowbowlTrailLift = val;
+      if (key === `groomed`) appState.snowbowlGroomedOnly = val;
+      if (key === `feed`) appState.snowbowlFeedFilter = val;
+      renderActiveSite();
+      persistState();
+    }
+
+    function renderSnowbowlSite() {
+      const sb = liveData.snowbowl;
+      const liftNames = [`All`].concat((sb.lifts || []).map(function(l) { return l.name; }));
+      const filteredTrails = (sb.trails || []).filter(function(t) {
+        if (appState.snowbowlTrailStatus !== `All` && t.status !== appState.snowbowlTrailStatus) return false;
+        if (appState.snowbowlTrailLift !== `All` && t.lift !== appState.snowbowlTrailLift) return false;
+        if (appState.snowbowlGroomedOnly && !t.groomed) return false;
+        return true;
+      });
+      const filteredUpdates = (sb.updates || []).filter(function(u) {
+        if (appState.snowbowlFeedFilter === `All`) return true;
+        return u.account === appState.snowbowlFeedFilter;
+      });
+
+      return `
+        <div class="road-advisory-banner" role="alert">
+          <div>
+            <div class="data-label" style="color:var(--warning);">FLAGSTAFF MOUNTAIN ROAD ADVISORY · 9300 N SNOWBOWL RD</div>
+            <h2 class="road-advisory-title">${escapeHtml(sb.advisory.title)}</h2>
+            <p style="margin:4px 0 0;">${escapeHtml(sb.advisory.detail)}</p>
+          </div>
+          <span class="badge badge-warning">4WD / CHAINS REQUIRED</span>
+        </div>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="data-label">Site #2 · Flagstaff, AZ · San Francisco Peaks (Backdrop: DC2C7461-01AD-4BCC-B894-DCC9A5A47B6B.tiff)</div>
+              <h2 class="section-title">Arizona Snowbowl — Live Snow Report &amp; Operations</h2>
+              <p class="section-subtitle">${escapeHtml(sb.hours)} · ${escapeHtml(sb.updatedLabel)}</p>
+            </div>
+            <span class="badge badge-primary">US UNITS: °F · INCHES · FT · MPH</span>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-tile">
+              <span class="data-label">24 Hr New Snow</span>
+              <span class="kpi-val" style="color:var(--primary);">${sb.snowfall.h24In}"</span>
+              <span class="kpi-note">48 Hr: ${sb.snowfall.h48In}" · 72 Hr: ${sb.snowfall.h72In}"</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="data-label">Season Snowfall</span>
+              <span class="kpi-val">${sb.snowfall.seasonTotalIn}"</span>
+              <span class="kpi-note">Base Depth: ${sb.snowfall.baseDepthIn}"</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="data-label">Lifts Open</span>
+              <span class="kpi-val" style="color:var(--positive);">${sb.operations.liftsOpen} / ${sb.operations.liftsTotal}</span>
+              <span class="kpi-note">${sb.operations.liftsPct}% Spinning Today</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="data-label">Trails Open</span>
+              <span class="kpi-val">${sb.operations.trailsOpen} / ${sb.operations.trailsTotal}</span>
+              <span class="kpi-note">${sb.operations.trailsPct}% Open Mountain-Wide</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="data-label">Mountain Temp &amp; Wind</span>
+              <span class="kpi-val">${sb.weather.currentTempF}°F</span>
+              <span class="kpi-note">${escapeHtml(sb.weather.windDir)} ${sb.weather.windMph} mph · High ${sb.weather.reportHighNoteF}°F</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="two-col-asymmetric">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="section-title">Lift Status &amp; Wind Hold Log</h3>
+                <p class="section-subtitle">9 of 9 lifts spinning 9:00 AM – 4:00 PM MST; watch recent wind hold sensitivity on upper-mountain lifts.</p>
+              </div>
+              <span class="badge badge-positive">100% Lifts Open</span>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Lift</th>
+                    <th>Operating Hours</th>
+                    <th>Cam Elev</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${(sb.lifts || []).map(function(l) {
+                    return `<tr>
+                      <td><strong>${escapeHtml(l.name)}</strong></td>
+                      <td class="data-label">${escapeHtml(l.hours)}</td>
+                      <td class="data-label">${l.cameraFt ? `${l.cameraFt.toLocaleString()} ft` : `—`}</td>
+                      <td><span class="badge badge-positive">${escapeHtml(l.status)}</span></td>
+                    </tr>`;
+                  }).join(``)}
+                </tbody>
+              </table>
+            </div>
+
+            <div class="kpi-tile">
+              <span class="data-label" style="color:var(--warning);">Recent Wind Hold Advisory History (@AZSBUpdates)</span>
+              <ul style="margin:0;padding-left:1.1rem;display:grid;gap:4px;color:var(--on-surface-variant);font-size:0.9rem;">
+                ${(sb.windHoldHistory || []).map(function(item) {
+                  return `<li>${escapeHtml(item)}</li>`;
+                }).join(``)}
+              </ul>
+            </div>
+
+            <div>
+              <div class="data-label" style="margin-bottom:var(--space-xs);">Terrain Parks</div>
+              <div class="card-grid">
+                ${(sb.terrainParks || []).map(function(p) {
+                  const isOpen = p.status === `Open`;
+                  return `<div class="trail-chip">
+                    <div>
+                      <strong>${escapeHtml(p.name)}</strong>
+                      <div class="data-label">Size: ${escapeHtml(p.size)} · ${escapeHtml(p.hours)}</div>
+                    </div>
+                    <span class="badge ${isOpen ? `badge-positive` : `badge-error`}">${escapeHtml(p.status)}</span>
+                  </div>`;
+                }).join(``)}
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h3 class="section-title">OpenSnow 5-Day Mountain Forecast (°F)</h3>
+            <p class="section-subtitle">Current: ${sb.weather.currentTempF}°F · High ${sb.weather.highF}°F / Low ${sb.weather.lowF}°F · ${escapeHtml(sb.weather.windDir)} ${sb.weather.windMph} mph</p>
+            <div style="display:grid;gap:var(--space-sm);">
+              ${(sb.weather.forecast || []).map(function(f) {
+                return `<div class="trail-chip">
+                  <div>
+                    <strong>${escapeHtml(f.day)}</strong>
+                    <div class="data-label">${escapeHtml(f.cond)} · Snow: ${f.snowDayIn}" Day / ${f.snowNightIn}" Night</div>
+                  </div>
+                  <div class="data-label" style="color:var(--on-surface);font-size:0.875rem;">H: ${f.highF}°F / L: ${f.lowF}°F</div>
+                </div>`;
+              }).join(``)}
+            </div>
+
+            <div style="margin-top:var(--space-sm);display:grid;gap:var(--space-sm);">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-xs);">
+                <h3 class="section-title" style="font-size:1.15rem;">@AZSnowbowl &amp; @AZSBUpdates</h3>
+                <div class="filter-pills">
+                  ${[`All`, `@AZSBUpdates`, `@AZSnowbowl`].map(function(acc) {
+                    return `<button type="button" class="filter-pill ${appState.snowbowlFeedFilter === acc ? `is-active` : ``}" onclick="setSnowbowlFilter('feed', '${acc}')">${acc}</button>`;
+                  }).join(``)}
+                </div>
+              </div>
+              ${filteredUpdates.map(function(u) {
+                return `<article class="kpi-tile">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-xs);">
+                    <span class="badge badge-primary">${escapeHtml(u.account)}</span>
+                    <span class="data-label">${escapeHtml(u.timestampAZ)}</span>
+                  </div>
+                  <p style="margin:0;font-size:0.9rem;">${escapeHtml(u.text)}</p>
+                </article>`;
+              }).join(``)}
+            </div>
+          </section>
+        </div>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="section-title">Trails Explorer (${filteredTrails.length} Matching)</h3>
+              <p class="section-subtitle">Filter all reported runs by open/closed status, grooming, and serving lift.</p>
+            </div>
+            <div class="controls-row">
+              <div class="field-group">
+                <label class="field-label" for="sb-status">Trail Status</label>
+                <select class="field-select" id="sb-status" onchange="setSnowbowlFilter('status', this.value)">
+                  ${[`All`, `Open`, `Closed`].map(function(s) {
+                    return `<option value="${s}" ${appState.snowbowlTrailStatus === s ? `selected` : ``}>${s}</option>`;
+                  }).join(``)}
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="sb-lift">Access Lift</label>
+                <select class="field-select" id="sb-lift" onchange="setSnowbowlFilter('lift', this.value)">
+                  ${liftNames.map(function(ln) {
+                    return `<option value="${escapeAttr(ln)}" ${appState.snowbowlTrailLift === ln ? `selected` : ``}>${escapeHtml(ln)}</option>`;
+                  }).join(``)}
+                </select>
+              </div>
+              <button type="button" class="btn ${appState.snowbowlGroomedOnly ? `btn-primary` : ``}" onclick="setSnowbowlFilter('groomed', ${!appState.snowbowlGroomedOnly})">
+                ${appState.snowbowlGroomedOnly ? `Groomed Only: ON` : `Groomed Only: OFF`}
+              </button>
+            </div>
+          </div>
+
+          <div class="card-grid" style="grid-template-columns:repeat(auto-fit, minmax(min(220px, 100%), 1fr));">
+            ${filteredTrails.map(function(t) {
+              const isOpen = t.status === `Open`;
+              return `<div class="trail-chip">
+                <div>
+                  <strong>${escapeHtml(t.name)}</strong>
+                  <div class="data-label">${escapeHtml(t.lift)}${t.groomed ? ` · Groomed` : ``}</div>
+                </div>
+                <span class="badge ${isOpen ? `badge-positive` : `badge-error`}">${escapeHtml(t.status)}</span>
+              </div>`;
+            }).join(``)}
+          </div>
+        </section>
+      `;
+    }
+
+    /* =========================================================================
+       10. SITE #3: CONCERTS (SUNBAR TEMPE & WALTER WHERE?HOUSE) RENDERER
+       ========================================================================= */
+    function setConcertFilter(key, val) {
+      if (key === `venue`) appState.concertVenueFilter = val;
+      if (key === `search`) appState.concertSearch = val;
+      renderActiveSite();
+      persistState();
+    }
+
+    function toggleBookmarkShow(showId) {
+      const set = new Set(appState.bookmarkedShowIds || []);
+      if (set.has(showId)) set.delete(showId);
+      else set.add(showId);
+      appState.bookmarkedShowIds = Array.from(set);
+      renderActiveSite();
+      persistState();
+    }
+
+    function copyTicketRoute(routeText, btnEl) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(`https://${routeText}`).catch(function() {});
+      }
+      if (btnEl) {
+        btnEl.textContent = `Copied Route!`;
+        setTimeout(function() { btnEl.textContent = `Copy Ticket Route`; }, 1500);
+      }
+    }
+
+    function renderConcertsSite() {
+      const cc = liveData.concerts;
+      const savedSet = new Set(appState.bookmarkedShowIds || []);
+      const q = (appState.concertSearch || ``).toLowerCase().trim();
+
+      const shows = (cc.shows || []).filter(function(s) {
+        if (appState.concertVenueFilter === `Saved` && !savedSet.has(s.id)) return false;
+        if (appState.concertVenueFilter === `Sunbar Tempe` && s.venue !== `Sunbar Tempe`) return false;
+        if (appState.concertVenueFilter === `Walter Where?House` && s.venue !== `Walter Where?House`) return false;
+        if (q) {
+          const hay = `${s.title} ${s.artists} ${s.room} ${s.genre} ${s.dateAZ}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      return `
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="data-label">Site #3 · Phoenix &amp; Tempe Live Music · Auto-Refreshes from data.json</div>
+              <h2 class="section-title">Sunbar Tempe &amp; Walter Where?House — Upcoming Shows</h2>
+              <p class="section-subtitle">All dates and door times listed in Arizona Time (MST). Bookmark shows to build your saved calendar.</p>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="refreshAllFromSources()">Refresh Shows from data.json</button>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-tile">
+              <span class="data-label">Sunbar Tempe</span>
+              <span class="kpi-val">${(cc.shows || []).filter(function(s) { return s.venue === `Sunbar Tempe`; }).length}</span>
+              <span class="kpi-note">24 West 5th St, Tempe AZ 85281</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="data-label">Walter Where?House</span>
+              <span class="kpi-val" style="color:var(--secondary);">${(cc.shows || []).filter(function(s) { return s.venue === `Walter Where?House`; }).length}</span>
+              <span class="kpi-note">702 N. 21st Ave, Phoenix AZ 85009</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="data-label">Your Saved Shows</span>
+              <span class="kpi-val" style="color:var(--tertiary);">${savedSet.size}</span>
+              <span class="kpi-note">Persisted via notebookAppApi</span>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <div class="field-group">
+              <label class="field-label" for="cc-search">Search Artist, Title, or Genre</label>
+              <input class="field-input" id="cc-search" type="text" value="${escapeAttr(appState.concertSearch || ``)}" placeholder="Search Mindchatter, Krewella, MALAA, House…" oninput="setConcertFilter('search', this.value)">
+            </div>
+            <div class="filter-pills">
+              ${[`All`, `Sunbar Tempe`, `Walter Where?House`, `Saved`].map(function(v) {
+                return `<button type="button" class="filter-pill ${appState.concertVenueFilter === v ? `is-active` : ``}" onclick="setConcertFilter('venue', '${v}')">${v}</button>`;
+              }).join(``)}
+            </div>
+          </div>
+        </section>
+
+        <div class="card-grid">
+          ${shows.map(function(s) {
+            const isWalter = s.venue === `Walter Where?House`;
+            const isSaved = savedSet.has(s.id);
+            return `<article class="concert-card ${isWalter ? `is-walter` : ``}">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-xs);flex-wrap:wrap;">
+                <span class="badge ${isWalter ? `badge-positive` : `badge-primary`}">${escapeHtml(s.venue)} · ${escapeHtml(s.room)}</span>
+                <button type="button" class="btn btn-compact ${isSaved ? `btn-primary` : ``}" onclick="toggleBookmarkShow('${escapeAttr(s.id)}')">
+                  ${isSaved ? `Saved ★` : `Save ☆`}
+                </button>
+              </div>
+              <h3 class="section-title" style="font-size:1.2rem;">${escapeHtml(s.title)}</h3>
+              <div style="color:var(--on-surface-variant);font-size:0.9375rem;">${escapeHtml(s.artists)}</div>
+              <div class="meta-grid">
+                <div class="meta-item"><span class="data-label">Date (AZ)</span><span class="meta-item-val">${escapeHtml(s.dateAZ)}</span></div>
+                <div class="meta-item"><span class="data-label">Time (AZ)</span><span class="meta-item-val">${escapeHtml(s.timeAZ)}</span></div>
+                <div class="meta-item"><span class="data-label">Price / Age</span><span class="meta-item-val">${escapeHtml(s.price)} · ${escapeHtml(s.age)}</span></div>
+                <div class="meta-item"><span class="data-label">Genre</span><span class="meta-item-val">${escapeHtml(s.genre)}</span></div>
+              </div>
+              <div class="route-box">
+                <span>Ticket: ${escapeHtml(s.ticketRoute)}</span>
+                <button type="button" class="btn btn-compact" onclick="copyTicketRoute('${escapeAttr(s.ticketRoute)}', this)">Copy Ticket Route</button>
+              </div>
+            </article>`;
+          }).join(``)}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       11. SITE #4: SAM PARIKH (@smartertrader) ON X RENDERER
+       ========================================================================= */
+    function setTraderFilter(key, val) {
+      if (key === `cat`) appState.traderCatFilter = val;
+      if (key === `search`) appState.traderSearch = val;
+      renderActiveSite();
+      persistState();
+    }
+
+    function renderSmarterTraderSite() {
+      const st = liveData.smartertrader;
+      const p = st.profile;
+      const q = (appState.traderSearch || ``).toLowerCase().trim();
+      const cats = [`All`, `Market & Tickers`, `Macro / News`, `Trading Discipline`, `Pinned / Recap`];
+
+      const posts = (st.posts || []).filter(function(post) {
+        if (appState.traderCatFilter !== `All` && post.category !== appState.traderCatFilter) return false;
+        if (q) {
+          const hay = `${post.text} ${(post.tickers || []).join(` `)} ${post.category}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      return `
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="data-label">Site #4 · Options Tape &amp; Market Remarks · Auto-Refreshes from data.json</div>
+              <h2 class="section-title">${escapeHtml(p.name)} (${escapeHtml(p.handle)}) on X</h2>
+              <p class="section-subtitle">${escapeHtml(p.bio)}</p>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="refreshAllFromSources()">Refresh X Feed</button>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-tile">
+              <span class="data-label">Followers</span>
+              <span class="kpi-val" style="color:var(--primary);">${escapeHtml(p.followers)}</span>
+              <span class="kpi-note">Following ${escapeHtml(p.following)}</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="data-label">Lifetime Posts</span>
+              <span class="kpi-val">${escapeHtml(p.totalPosts)}</span>
+              <span class="kpi-note">Joined ${escapeHtml(p.joined)}</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="data-label">Location / Desk</span>
+              <span class="kpi-val">${escapeHtml(p.location)}</span>
+              <span class="kpi-note">Ref: ${escapeHtml(p.site)}</span>
+            </div>
+            <div class="kpi-tile">
+              <span class="data-label">Disclaimer</span>
+              <span class="kpi-val" style="font-size:1.1rem;color:var(--tertiary);">OPINIONS ONLY</span>
+              <span class="kpi-note">Not investment advice</span>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <div class="field-group">
+              <label class="field-label" for="tr-search">Filter by Ticker or Keyword</label>
+              <input class="field-input" id="tr-search" type="text" value="${escapeAttr(appState.traderSearch || ``)}" placeholder="Search $SPX, $CRWD, $MRNA, $MU, AI, SEC…" oninput="setTraderFilter('search', this.value)">
+            </div>
+            <div class="filter-pills">
+              ${cats.map(function(c) {
+                return `<button type="button" class="filter-pill ${appState.traderCatFilter === c ? `is-active` : ``}" onclick="setTraderFilter('cat', '${c}')">${c}</button>`;
+              }).join(``)}
+            </div>
+          </div>
+        </section>
+
+        <div style="display:grid;gap:var(--space-md);">
+          ${posts.map(function(post) {
+            return `<article class="post-card ${post.pinned ? `is-pinned` : ``}">
+              <div class="post-header">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-xs);">
+                  <span class="badge ${post.pinned ? `badge-warning` : `badge-primary`}">${escapeHtml(post.category)}</span>
+                  ${(post.tickers || []).map(function(tk) {
+                    return `<span class="badge badge-positive">${escapeHtml(tk)}</span>`;
+                  }).join(``)}
+                </div>
+                <span class="data-label">${escapeHtml(post.timestampAZ)}</span>
+              </div>
+              <p class="post-body">${escapeHtml(post.text)}</p>
+              <div class="post-metrics">
+                <span>Replies: ${post.replies}</span>
+                <span>Reposts: ${post.reposts}</span>
+                <span>Likes: ${post.likes}</span>
+                ${post.views ? `<span>Views: ${post.views.toLocaleString()}</span>` : ``}
+              </div>
+            </article>`;
+          }).join(``)}
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       12. CUSTOM SITE RENDERER (For User-Added Modular Sites)
+       ========================================================================= */
+    function renderCustomSite(siteCfg) {
+      return `
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="data-label">Custom Modular Site · ID: ${escapeHtml(siteCfg.id)}</div>
+              <h2 class="section-title">${escapeHtml(siteCfg.title)}</h2>
+              <p class="section-subtitle">Added dynamically to the modular Sites registry. Hydrates from <code>data.json</code> path: <code>${escapeHtml(siteCfg.dataKey || `customSites.${siteCfg.id}`)}</code>.</p>
+            </div>
+            <span class="badge badge-primary">${escapeHtml(siteCfg.shortCode)}</span>
+          </div>
+          <div class="kpi-tile">
+            <span class="data-label">Modular Integration Ready</span>
+            <p style="margin:0;color:var(--on-surface-variant);">To populate this tab automatically from GitHub Actions, include a matching key inside <code>data.json</code> and extend <code>SITES_REGISTRY</code> or let the hub auto-bind your feed array.</p>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderActiveSite() {
+      const stage = document.getElementById(`site-stage`);
+      if (!stage) return;
+      const sites = getActiveSites();
+      const active = sites.find(function(s) { return s.id === appState.activeSiteId; }) || sites[0];
+      if (!active) {
+        stage.innerHTML = `<section class="panel"><h2 class="section-title">No Active Sites</h2><p class="section-subtitle">Open Manage Sites to enable or add a Site tab.</p></section>`;
+        return;
+      }
+      stage.innerHTML = active.render();
+      updateClockAndTimers();
+    }
+
+    /* =========================================================================
+       13. HTML ESCAPING UTILITIES
+       ========================================================================= */
+    function escapeHtml(str) {
+      return String(str === undefined || str === null ? `` : str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/`/g, `&#96;`);
+    }
+
+    /* =========================================================================
+       14. BOOTSTRAP
+       ========================================================================= */
+    async function initHub() {
+      await loadPersistedState();
+      selectSite(appState.activeSiteId || `spacex`);
+      renderKdvtWeather();
+      updateClockAndTimers();
+      setInterval(updateClockAndTimers, 1000);
+      await refreshAllFromSources();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initHub();
+  </script>
+</body>
+</html>
